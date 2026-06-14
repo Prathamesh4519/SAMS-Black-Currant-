@@ -1,7 +1,7 @@
 {
   "satellites": [
     {
-      "_id": "f554f535-7c16-4f01-b17c-a5aaa27a6aa3",
+      "_id": "23806803-6188-4e59-b8e1-2592d56876af",
       "satelliteId": "sat-1",
       "name": "ISS (ZARYA)",
       "norad_id": "25544",
@@ -12,11 +12,11 @@
       "tle_line2": "2 25544  51.6418  24.8430 0005322  93.4561 266.7583 15.49842838571239",
       "status": "active",
       "risk_status": "safe",
-      "createdAt": "2026-06-13T21:27:34.049Z",
-      "updatedAt": "2026-06-13T21:27:34.049Z"
+      "createdAt": "2026-06-14T17:12:01.148Z",
+      "updatedAt": "2026-06-14T17:12:01.148Z"
     },
     {
-      "_id": "46286412-acaa-40bc-adfa-bb481f8a2574",
+      "_id": "5ec45a03-3465-4652-af39-95119715e5bd",
       "satelliteId": "sat-2",
       "name": "STARLINK-32012",
       "norad_id": "54201",
@@ -27,11 +27,11 @@
       "tle_line2": "2 54201  53.2145  85.4321 0001421 112.4356 247.9823 15.02342312154321",
       "status": "active",
       "risk_status": "safe",
-      "createdAt": "2026-06-13T21:27:34.076Z",
-      "updatedAt": "2026-06-13T21:27:34.076Z"
+      "createdAt": "2026-06-14T17:12:01.164Z",
+      "updatedAt": "2026-06-14T17:12:01.164Z"
     },
     {
-      "_id": "4d663b3b-14b1-475b-b025-008c33d8bc3c",
+      "_id": "9d11ff9a-9234-4110-8300-a790527a163e",
       "satelliteId": "sat-3",
       "name": "HUBBLE SPACE TELESCOPE",
       "norad_id": "20580",
@@ -41,12 +41,12 @@
       "tle_line1": "1 20580U 90037B   26159.42152778  .00000351  00000-0  11812-4 0  9998",
       "tle_line2": "2 20580  28.4687 114.5612 0002871  45.1232 315.1123 14.99234213192312",
       "status": "active",
-      "risk_status": "safe",
-      "createdAt": "2026-06-13T21:27:34.104Z",
-      "updatedAt": "2026-06-13T21:27:34.104Z"
+      "risk_status": "critical",
+      "createdAt": "2026-06-14T17:12:01.185Z",
+      "updatedAt": "2026-06-14T17:13:37.460Z"
     },
     {
-      "_id": "4e08883e-3ff6-4c40-a45b-2ede4b2acb7f",
+      "_id": "f704df97-b4cc-4af6-ae20-938e2a074cd2",
       "satelliteId": "sat-4",
       "name": "NOAA-19",
       "norad_id": "33591",
@@ -56,12 +56,12 @@
       "tle_line1": "1 33591U 09005A   26159.61041667  .00000121  00000-0  48212-4 0  9999",
       "tle_line2": "2 33591  98.7102 321.4321 0013402 180.2312 179.8923 14.12034231892312",
       "status": "active",
-      "risk_status": "critical",
-      "createdAt": "2026-06-13T21:27:34.132Z",
-      "updatedAt": "2026-06-13T21:27:34.989Z"
+      "risk_status": "safe",
+      "createdAt": "2026-06-14T17:12:01.214Z",
+      "updatedAt": "2026-06-14T17:12:01.214Z"
     },
     {
-      "_id": "27f15a5d-caf1-4288-95ec-8880d0fc1698",
+      "_id": "82e703da-8fe6-402a-a831-fd915635fd10",
       "satelliteId": "sat-5",
       "name": "Sentinel-2AM",
       "norad_id": "41335",
@@ -72,11 +72,11 @@
       "tle_line2": "2 41335  98.6512  42.1234 0001150  90.4321 269.8234 14.18021345601234",
       "status": "active",
       "risk_status": "safe",
-      "createdAt": "2026-06-13T21:27:34.160Z",
-      "updatedAt": "2026-06-13T21:27:34.160Z"
+      "createdAt": "2026-06-14T17:12:01.240Z",
+      "updatedAt": "2026-06-14T17:12:01.240Z"
     },
     {
-      "_id": "dd33d96d-21f2-4a7c-a8b1-0b89bf9650a4",
+      "_id": "ca8d6a0f-ce97-4ac5-8155-5940717a433b",
       "satelliteId": "sat-6",
       "name": "ONEWEB-0042",
       "norad_id": "45115",
@@ -87,11 +87,11 @@
       "tle_line2": "2 45115  87.9012 190.2312 0001021 220.4532 139.8123 12.87102341254321",
       "status": "active",
       "risk_status": "safe",
-      "createdAt": "2026-06-13T21:27:34.191Z",
-      "updatedAt": "2026-06-13T21:27:34.191Z"
+      "createdAt": "2026-06-14T17:12:01.264Z",
+      "updatedAt": "2026-06-14T17:12:01.264Z"
     },
     {
-      "_id": "efdc1a77-cb63-4b5c-b008-39cf86e4e6ee",
+      "_id": "cddf2f33-32b3-4b01-b4f2-343618e25b5e",
       "satelliteId": "sat-7",
       "name": "LANDSAT 8",
       "norad_id": "39078",
@@ -102,11 +102,11 @@
       "tle_line2": "2 39078  98.2014  75.1245 0001200  85.2314 274.8912 14.57102345123456",
       "status": "active",
       "risk_status": "safe",
-      "createdAt": "2026-06-13T21:27:34.221Z",
-      "updatedAt": "2026-06-13T21:27:34.221Z"
+      "createdAt": "2026-06-14T17:12:01.293Z",
+      "updatedAt": "2026-06-14T17:12:01.293Z"
     },
     {
-      "_id": "9f3f4bf9-73db-4dee-87bf-e39b142fb3b2",
+      "_id": "500cfa6d-2e2c-4b16-9f09-773b27a4137e",
       "satelliteId": "sat-8",
       "name": "SENTINEL-3A",
       "norad_id": "41336",
@@ -117,11 +117,11 @@
       "tle_line2": "2 41336  98.6512  42.1234 0001150  90.4321 269.8234 14.18021345601234",
       "status": "active",
       "risk_status": "safe",
-      "createdAt": "2026-06-13T21:27:34.247Z",
-      "updatedAt": "2026-06-13T21:27:34.247Z"
+      "createdAt": "2026-06-14T17:12:01.313Z",
+      "updatedAt": "2026-06-14T17:12:01.313Z"
     },
     {
-      "_id": "703dda51-60f4-40a3-9510-247c8ab903ee",
+      "_id": "7dbef65c-9013-4bb0-b546-f826431e333a",
       "satelliteId": "sat-9",
       "name": "METOP-B",
       "norad_id": "38771",
@@ -132,11 +132,11 @@
       "tle_line2": "2 38771  98.7012 110.1234 0001100  95.4321 264.6789 14.21023456123456",
       "status": "active",
       "risk_status": "safe",
-      "createdAt": "2026-06-13T21:27:34.268Z",
-      "updatedAt": "2026-06-13T21:27:34.268Z"
+      "createdAt": "2026-06-14T17:12:01.337Z",
+      "updatedAt": "2026-06-14T17:12:01.337Z"
     },
     {
-      "_id": "61a03591-1138-413f-89a5-1c1f50eac011",
+      "_id": "a0d8d5e6-8360-4400-93d5-f9f04a267e80",
       "satelliteId": "sat-10",
       "name": "AQUA",
       "norad_id": "27424",
@@ -147,11 +147,11 @@
       "tle_line2": "2 27424  98.2145 150.1234 0000890  80.2314 280.1123 14.58023451123456",
       "status": "active",
       "risk_status": "safe",
-      "createdAt": "2026-06-13T21:27:34.292Z",
-      "updatedAt": "2026-06-13T21:27:34.292Z"
+      "createdAt": "2026-06-14T17:12:01.360Z",
+      "updatedAt": "2026-06-14T17:12:01.360Z"
     },
     {
-      "_id": "05e8dbf1-9946-421e-9981-c17c7e824cd4",
+      "_id": "082c52a4-6dda-4d7e-a9bd-9a21ab64484c",
       "satelliteId": "sat-11",
       "name": "ENVISAT",
       "norad_id": "27386",
@@ -161,29 +161,14 @@
       "tle_line1": "1 27386U 02009A   26159.15124151  .00000089  00000-0  10567-4 0  9996",
       "tle_line2": "2 27386  98.5412 210.4321 0001500  75.1234 285.3421 14.32014561123456",
       "status": "active",
-      "risk_status": "safe",
-      "createdAt": "2026-06-13T21:27:34.320Z",
-      "updatedAt": "2026-06-13T21:27:34.320Z"
-    },
-    {
-      "_id": "b2a87c1e-2a0a-4fc1-8353-e0f3d24e59c9",
-      "satelliteId": "sat-ignisguard-leo-tracker",
-      "name": "IgnisGuard LEO Tracker",
-      "norad_id": "56773",
-      "orbitType": "Sun-Synchronous Orbit (SSO)",
-      "missionType": "Disaster Monitoring",
-      "fuel_budget": 73,
-      "tle_line1": "1 50524U 26001A   26165.12345678  .00000123  00000-0  10000-3 0  9991",
-      "tle_line2": "2 56950  97.9800 120.4567 0001234  45.6789 315.1234 15.12345678 12345",
-      "status": "active",
-      "risk_status": "safe",
-      "createdAt": "2026-06-13T21:39:36.894Z",
-      "updatedAt": "2026-06-13T21:39:36.894Z"
+      "risk_status": "critical",
+      "createdAt": "2026-06-14T17:12:01.381Z",
+      "updatedAt": "2026-06-14T17:12:02.041Z"
     }
   ],
   "tasks": [
     {
-      "_id": "86420fa6-7ad2-4fee-9fdc-dcb78b6bb92c",
+      "_id": "29effef8-3f56-48e8-9025-b2feb72adf51",
       "satellite_id": "sat-1",
       "taskName": "ISS Science Experiment Rack",
       "target": "Low Gravity Physics Lab",
@@ -195,11 +180,11 @@
       "downlinkRequirement": false,
       "status": "scheduled",
       "conflictStatus": "nominal",
-      "createdAt": "2026-06-13T21:27:34.347Z",
-      "updatedAt": "2026-06-13T21:27:34.347Z"
+      "createdAt": "2026-06-14T17:12:01.408Z",
+      "updatedAt": "2026-06-14T17:12:01.408Z"
     },
     {
-      "_id": "cc77167a-0835-447c-a9fe-12a619e2afe3",
+      "_id": "67f4fc67-9626-4b14-a8d7-dc54a397eaeb",
       "satellite_id": "sat-1",
       "taskName": "Astronaut Comms Uplink",
       "target": "Johnson Space Center Pass",
@@ -211,11 +196,11 @@
       "downlinkRequirement": true,
       "status": "scheduled",
       "conflictStatus": "nominal",
-      "createdAt": "2026-06-13T21:27:34.370Z",
-      "updatedAt": "2026-06-13T21:27:34.370Z"
+      "createdAt": "2026-06-14T17:12:01.434Z",
+      "updatedAt": "2026-06-14T17:12:01.434Z"
     },
     {
-      "_id": "6fb607a3-cec0-4b4e-bdb3-841082b7c45a",
+      "_id": "77ef51be-7ab2-4d04-adaf-830561c2b8ea",
       "satellite_id": "sat-2",
       "taskName": "Broadband Grid Traffic Optimization",
       "target": "North America Coverage Area",
@@ -227,11 +212,11 @@
       "downlinkRequirement": false,
       "status": "scheduled",
       "conflictStatus": "nominal",
-      "createdAt": "2026-06-13T21:27:34.394Z",
-      "updatedAt": "2026-06-13T21:27:34.394Z"
+      "createdAt": "2026-06-14T17:12:01.460Z",
+      "updatedAt": "2026-06-14T17:12:01.460Z"
     },
     {
-      "_id": "27939ed9-ab23-434e-8034-158b5d46a1cd",
+      "_id": "eb03b2be-e71c-4384-98b2-9b5f78783cb4",
       "satellite_id": "sat-2",
       "taskName": "Ka-Band Telemetry Pass",
       "target": "Goes Station",
@@ -243,11 +228,11 @@
       "downlinkRequirement": true,
       "status": "scheduled",
       "conflictStatus": "nominal",
-      "createdAt": "2026-06-13T21:27:34.423Z",
-      "updatedAt": "2026-06-13T21:27:34.423Z"
+      "createdAt": "2026-06-14T17:12:01.489Z",
+      "updatedAt": "2026-06-14T17:12:01.489Z"
     },
     {
-      "_id": "9d78550a-7b60-41c3-84fd-ad8825d083f8",
+      "_id": "27a9cd19-0645-4ee5-870e-93e5276c240f",
       "satellite_id": "sat-3",
       "taskName": "Deep Field Galaxy Spectrometry",
       "target": "Ursa Major Deep Survey",
@@ -259,11 +244,11 @@
       "downlinkRequirement": false,
       "status": "scheduled",
       "conflictStatus": "nominal",
-      "createdAt": "2026-06-13T21:27:34.452Z",
-      "updatedAt": "2026-06-13T21:27:34.452Z"
+      "createdAt": "2026-06-14T17:12:01.512Z",
+      "updatedAt": "2026-06-14T17:12:01.512Z"
     },
     {
-      "_id": "f912e55a-331f-4950-9a45-cedfb467e1ce",
+      "_id": "6ceebf4d-d683-45ce-9367-5c28fd08d779",
       "satellite_id": "sat-3",
       "taskName": "HST Gyroscope Calibration",
       "target": "Internal Balance Check",
@@ -275,11 +260,11 @@
       "downlinkRequirement": false,
       "status": "scheduled",
       "conflictStatus": "nominal",
-      "createdAt": "2026-06-13T21:27:34.480Z",
-      "updatedAt": "2026-06-13T21:27:34.480Z"
+      "createdAt": "2026-06-14T17:12:01.537Z",
+      "updatedAt": "2026-06-14T17:12:01.537Z"
     },
     {
-      "_id": "853694cb-a0be-4db4-abdf-e8ce4f0c236d",
+      "_id": "398dbfab-e248-40a9-99a9-c1cc622f270b",
       "satellite_id": "sat-4",
       "taskName": "Hurricane Tracker Thermal Scan",
       "target": "Gulf of Mexico",
@@ -291,11 +276,11 @@
       "downlinkRequirement": false,
       "status": "scheduled",
       "conflictStatus": "nominal",
-      "createdAt": "2026-06-13T21:27:34.507Z",
-      "updatedAt": "2026-06-13T21:27:34.507Z"
+      "createdAt": "2026-06-14T17:12:01.555Z",
+      "updatedAt": "2026-06-14T17:12:01.555Z"
     },
     {
-      "_id": "69c98037-243f-4c00-961c-ff2f8910a352",
+      "_id": "54a0e9bf-65b5-4778-a4cd-fa70e71a86de",
       "satellite_id": "sat-4",
       "taskName": "Atmospheric Sounder Uplink",
       "target": "Wallops Ground Link",
@@ -307,11 +292,11 @@
       "downlinkRequirement": true,
       "status": "scheduled",
       "conflictStatus": "nominal",
-      "createdAt": "2026-06-13T21:27:34.533Z",
-      "updatedAt": "2026-06-13T21:27:34.533Z"
+      "createdAt": "2026-06-14T17:12:01.580Z",
+      "updatedAt": "2026-06-14T17:12:01.580Z"
     },
     {
-      "_id": "849089a5-b963-400f-bebc-a165d67b390a",
+      "_id": "7df970bf-995a-4e24-995a-1a7cd17efa20",
       "satellite_id": "sat-5",
       "taskName": "Flood Monitoring Scan",
       "target": "Mediterranean Coastline",
@@ -323,11 +308,11 @@
       "downlinkRequirement": false,
       "status": "scheduled",
       "conflictStatus": "nominal",
-      "createdAt": "2026-06-13T21:27:34.561Z",
-      "updatedAt": "2026-06-13T21:27:34.561Z"
+      "createdAt": "2026-06-14T17:12:01.606Z",
+      "updatedAt": "2026-06-14T17:12:01.606Z"
     },
     {
-      "_id": "11962501-efb6-4574-8ffc-fac50c99dbca",
+      "_id": "d480d07c-0839-4e32-b44c-8f7915cb185d",
       "satellite_id": "sat-5",
       "taskName": "Agriculture Crop Pass",
       "target": "Central Europe Zone",
@@ -339,11 +324,11 @@
       "downlinkRequirement": false,
       "status": "scheduled",
       "conflictStatus": "nominal",
-      "createdAt": "2026-06-13T21:27:34.591Z",
-      "updatedAt": "2026-06-13T21:27:34.591Z"
+      "createdAt": "2026-06-14T17:12:01.630Z",
+      "updatedAt": "2026-06-14T17:12:01.630Z"
     },
     {
-      "_id": "06a02b0a-fefd-49f5-995c-d65c123693f7",
+      "_id": "e2e2dd57-a0e9-46c8-a459-8dd4c6cad797",
       "satellite_id": "sat-5",
       "taskName": "Night Observation Pass",
       "target": "Delhi Urban Zone",
@@ -355,11 +340,11 @@
       "downlinkRequirement": false,
       "status": "scheduled",
       "conflictStatus": "nominal",
-      "createdAt": "2026-06-13T21:27:34.619Z",
-      "updatedAt": "2026-06-13T21:27:34.619Z"
+      "createdAt": "2026-06-14T17:12:01.655Z",
+      "updatedAt": "2026-06-14T17:12:01.655Z"
     },
     {
-      "_id": "3f7ab025-0c55-43fb-9eda-30ef5bbebbc3",
+      "_id": "2beda1de-9959-4574-8328-f4ae6e249d2c",
       "satellite_id": "sat-5",
       "taskName": "Oceanic Algae Bloom Mapping",
       "target": "North Sea Bloom",
@@ -371,11 +356,11 @@
       "downlinkRequirement": false,
       "status": "scheduled",
       "conflictStatus": "nominal",
-      "createdAt": "2026-06-13T21:27:34.643Z",
-      "updatedAt": "2026-06-13T21:27:34.643Z"
+      "createdAt": "2026-06-14T17:12:01.683Z",
+      "updatedAt": "2026-06-14T17:12:01.683Z"
     },
     {
-      "_id": "6d24af2c-f7e6-40a1-afb0-de7432f997fe",
+      "_id": "1a32fc6e-c492-4c7d-a2ab-bf84ea48117a",
       "satellite_id": "sat-5",
       "taskName": "ESA Telemetry Ground Pass",
       "target": "Svalbard Ground Station",
@@ -387,11 +372,11 @@
       "downlinkRequirement": true,
       "status": "scheduled",
       "conflictStatus": "nominal",
-      "createdAt": "2026-06-13T21:27:34.669Z",
-      "updatedAt": "2026-06-13T21:27:34.669Z"
+      "createdAt": "2026-06-14T17:12:01.704Z",
+      "updatedAt": "2026-06-14T17:12:01.704Z"
     },
     {
-      "_id": "aee37aa7-4516-4479-aeae-e6da659f38e0",
+      "_id": "6bcc3c1b-bbfe-4e29-b730-7350a00b55d1",
       "satellite_id": "sat-6",
       "taskName": "Polar Broadband Pass",
       "target": "North Pole Grid",
@@ -403,11 +388,11 @@
       "downlinkRequirement": false,
       "status": "scheduled",
       "conflictStatus": "nominal",
-      "createdAt": "2026-06-13T21:27:34.694Z",
-      "updatedAt": "2026-06-13T21:27:34.694Z"
+      "createdAt": "2026-06-14T17:12:01.728Z",
+      "updatedAt": "2026-06-14T17:12:01.728Z"
     },
     {
-      "_id": "d3d35ae3-5d6d-4cd8-81c7-9e5bb2ab5572",
+      "_id": "10fa72da-881f-4785-b0df-e2b7d1dc415a",
       "satellite_id": "sat-6",
       "taskName": "User Terminal Handshake Scan",
       "target": "Canada North Link",
@@ -419,11 +404,11 @@
       "downlinkRequirement": false,
       "status": "scheduled",
       "conflictStatus": "nominal",
-      "createdAt": "2026-06-13T21:27:34.720Z",
-      "updatedAt": "2026-06-13T21:27:34.720Z"
+      "createdAt": "2026-06-14T17:12:01.759Z",
+      "updatedAt": "2026-06-14T17:12:01.759Z"
     },
     {
-      "_id": "05519e01-e322-4fc6-993c-678ebb68a0df",
+      "_id": "16e7114b-816a-4366-9b15-3f8a178a7c7c",
       "satellite_id": "sat-7",
       "taskName": "Forestry Biomass Survey",
       "target": "Amazon Rain Forest",
@@ -435,11 +420,11 @@
       "downlinkRequirement": false,
       "status": "scheduled",
       "conflictStatus": "nominal",
-      "createdAt": "2026-06-13T21:27:34.750Z",
-      "updatedAt": "2026-06-13T21:27:34.750Z"
+      "createdAt": "2026-06-14T17:12:01.785Z",
+      "updatedAt": "2026-06-14T17:12:01.785Z"
     },
     {
-      "_id": "19c2a645-12c5-4d96-a981-9fce4ead68eb",
+      "_id": "a12058c1-1d17-4b77-90ee-53c5ab557e7b",
       "satellite_id": "sat-7",
       "taskName": "Glacier Velocity Scan",
       "target": "Greenland Ice Sheet",
@@ -451,11 +436,11 @@
       "downlinkRequirement": false,
       "status": "scheduled",
       "conflictStatus": "nominal",
-      "createdAt": "2026-06-13T21:27:34.779Z",
-      "updatedAt": "2026-06-13T21:27:34.779Z"
+      "createdAt": "2026-06-14T17:12:01.807Z",
+      "updatedAt": "2026-06-14T17:12:01.807Z"
     },
     {
-      "_id": "cfba0e63-dd2d-4637-94fe-e6541508e5e2",
+      "_id": "9e925594-71ac-4086-b5dd-9fb6ca0e5814",
       "satellite_id": "sat-8",
       "taskName": "Sea Surface Temp Capture",
       "target": "Pacific Warm Pool",
@@ -467,11 +452,11 @@
       "downlinkRequirement": false,
       "status": "scheduled",
       "conflictStatus": "nominal",
-      "createdAt": "2026-06-13T21:27:34.799Z",
-      "updatedAt": "2026-06-13T21:27:34.799Z"
+      "createdAt": "2026-06-14T17:12:01.831Z",
+      "updatedAt": "2026-06-14T17:12:01.831Z"
     },
     {
-      "_id": "0e9ba149-870d-4ab0-9e2b-70377bcbb9a0",
+      "_id": "ff226d5c-8b71-478b-abb9-9f330f33d450",
       "satellite_id": "sat-8",
       "taskName": "Ocean Color Radiometry Scan",
       "target": "Gulf Stream Crossing",
@@ -483,11 +468,11 @@
       "downlinkRequirement": false,
       "status": "scheduled",
       "conflictStatus": "nominal",
-      "createdAt": "2026-06-13T21:27:34.826Z",
-      "updatedAt": "2026-06-13T21:27:34.826Z"
+      "createdAt": "2026-06-14T17:12:01.857Z",
+      "updatedAt": "2026-06-14T17:12:01.857Z"
     },
     {
-      "_id": "eccf2ed3-6b23-4061-84ea-5c057fb8f35d",
+      "_id": "efa4ca25-2fc7-4369-8f01-bf16690469db",
       "satellite_id": "sat-9",
       "taskName": "Polar Orbit Meteorological Scan",
       "target": "Svalbard Sector",
@@ -499,11 +484,11 @@
       "downlinkRequirement": false,
       "status": "scheduled",
       "conflictStatus": "nominal",
-      "createdAt": "2026-06-13T21:27:34.855Z",
-      "updatedAt": "2026-06-13T21:27:34.855Z"
+      "createdAt": "2026-06-14T17:12:01.883Z",
+      "updatedAt": "2026-06-14T17:12:01.883Z"
     },
     {
-      "_id": "56f8111b-74c7-455f-b4fe-22bf3bced7be",
+      "_id": "316929fe-49ab-40a1-a58d-4446d9578f2d",
       "satellite_id": "sat-9",
       "taskName": "Space Weather Radiation Logging",
       "target": "Magnetosphere Scan",
@@ -515,11 +500,11 @@
       "downlinkRequirement": true,
       "status": "scheduled",
       "conflictStatus": "nominal",
-      "createdAt": "2026-06-13T21:27:34.872Z",
-      "updatedAt": "2026-06-13T21:27:34.872Z"
+      "createdAt": "2026-06-14T17:12:01.908Z",
+      "updatedAt": "2026-06-14T17:12:01.908Z"
     },
     {
-      "_id": "927f89ba-9ae7-4d3b-a4a8-ed757bec30d1",
+      "_id": "ea51df0f-a740-4d6d-b8c8-8d2a1f8695a0",
       "satellite_id": "sat-10",
       "taskName": "Evaporation Rate Monitoring",
       "target": "Saharan Desert",
@@ -531,11 +516,11 @@
       "downlinkRequirement": false,
       "status": "scheduled",
       "conflictStatus": "nominal",
-      "createdAt": "2026-06-13T21:27:34.897Z",
-      "updatedAt": "2026-06-13T21:27:34.897Z"
+      "createdAt": "2026-06-14T17:12:01.937Z",
+      "updatedAt": "2026-06-14T17:12:01.937Z"
     },
     {
-      "_id": "f7a48d68-a64d-4142-9764-4fa2134e3e96",
+      "_id": "f2f08a02-9a1c-419a-b452-57f3bb8bc8d0",
       "satellite_id": "sat-10",
       "taskName": "Global Water Vapor Profile Scan",
       "target": "Pacific Atmospheric River",
@@ -547,11 +532,11 @@
       "downlinkRequirement": false,
       "status": "scheduled",
       "conflictStatus": "nominal",
-      "createdAt": "2026-06-13T21:27:34.918Z",
-      "updatedAt": "2026-06-13T21:27:34.918Z"
+      "createdAt": "2026-06-14T17:12:01.967Z",
+      "updatedAt": "2026-06-14T17:12:01.967Z"
     },
     {
-      "_id": "da920a48-457f-49ba-b1ef-d2ba391d6d18",
+      "_id": "ccf99f30-7576-478c-9a97-7613cc15071c",
       "satellite_id": "sat-11",
       "taskName": "ASAR Radar Terrain Map",
       "target": "Himalayas Region",
@@ -563,11 +548,11 @@
       "downlinkRequirement": false,
       "status": "scheduled",
       "conflictStatus": "nominal",
-      "createdAt": "2026-06-13T21:27:34.943Z",
-      "updatedAt": "2026-06-13T21:27:34.943Z"
+      "createdAt": "2026-06-14T17:12:01.988Z",
+      "updatedAt": "2026-06-14T17:12:01.988Z"
     },
     {
-      "_id": "60340ae6-05f9-42ff-9226-23195b91ec9c",
+      "_id": "16325edb-357f-4edb-a84a-9c9cb2b10e73",
       "satellite_id": "sat-11",
       "taskName": "MERIS Coastal Water Scan",
       "target": "Arabian Sea Coast",
@@ -579,80 +564,80 @@
       "downlinkRequirement": false,
       "status": "scheduled",
       "conflictStatus": "nominal",
-      "createdAt": "2026-06-13T21:27:34.966Z",
-      "updatedAt": "2026-06-13T21:27:34.966Z"
+      "createdAt": "2026-06-14T17:12:02.017Z",
+      "updatedAt": "2026-06-14T17:12:02.017Z"
     }
   ],
   "conjunctions": [
     {
-      "_id": "c379814e-1f26-4588-a290-b13c27704b80",
+      "_id": "775c0ed9-1b49-4d33-8ae1-919ee327c604",
       "threatLevel": "critical",
-      "collisionProbability": 0.000222,
+      "collisionProbability": 0.07710133501024119,
       "maneuverDecision": "Engage Committee Recommendation",
       "deltaV": 0.08,
       "fuelConsumption": 4,
       "affectedTasks": [
-        "Hurricane Tracker Thermal Scan"
+        "Flood Monitoring Scan"
       ],
       "status": "active",
-      "satellite_a": "sat-4",
-      "satellite_b": "debris-48291",
-      "satellite_id": "sat-4",
-      "satellite_name": "NOAA-19",
-      "threat_object_id": "debris-48291",
-      "threat_object_name": "Space Debris 48291",
-      "closest_approach_time": "2026-06-13T22:04:34.991Z",
+      "satellite_a": "sat-3",
+      "satellite_b": "debris-custom",
+      "satellite_id": "sat-3",
+      "satellite_name": "HUBBLE SPACE TELESCOPE",
+      "threat_object_id": "debris-custom",
+      "threat_object_name": "Space Debris 11163",
+      "closest_approach_time": "2026-06-14T17:50:37.463Z",
       "timeOffsetSeconds": 2220,
-      "distance_km": 0.12,
-      "probability": 0.000222,
+      "distance_km": 0.08,
+      "probability": 0.07710133501024119,
       "urgency": "critical",
-      "createdAt": "2026-06-13T21:27:35.038Z",
-      "updatedAt": "2026-06-13T21:27:35.038Z"
+      "createdAt": "2026-06-14T17:13:37.663Z",
+      "updatedAt": "2026-06-14T17:13:37.663Z"
     }
   ],
   "debates": [],
   "whatIfSimulations": [],
   "users": [
     {
-      "_id": "79aaa523-c197-474b-860c-85ab8decd51c",
+      "_id": "4e5d3fff-3e1e-4ab1-bb12-22874109649a",
       "name": "ESA Flight Controller",
       "email": "operator@cortex.esa",
-      "password": "$2b$10$I34dFOxdGZoP67hkU4KMz.V7MfF36nV4SGVJXLMH8ApGgncyIwxv6",
+      "password": "$2b$10$ayf6bNLMm.ckIQYxbyoCbe3N0u.qVTZMyhav3YOlo1MPYT7zt0ZL.",
       "organization": "ESA",
-      "createdAt": "2026-06-13T21:27:34.017Z",
-      "updatedAt": "2026-06-13T21:27:34.017Z"
+      "createdAt": "2026-06-14T17:12:01.123Z",
+      "updatedAt": "2026-06-14T17:12:01.123Z"
     },
     {
-      "_id": "b45de828-9230-4a00-9ec5-974b555d487f",
+      "_id": "9e73f30f-df6b-47ff-9cc5-388f7f1449f3",
       "name": "MOM",
       "email": "prathamesh4519@gmail.com",
-      "password": "$2b$10$cOWH0tHOrQYSCvae9rgun.oS59Ng24.IEPJv9vEAvwzrvmG8jMw6e",
-      "organization": "NASA",
-      "createdAt": "2026-06-13T21:29:41.871Z",
-      "updatedAt": "2026-06-13T21:29:41.871Z"
+      "password": "$2b$10$0bY8LekAXfLWrH5LSvZAnOQ1LWcXHQR/WNPICMn0RGIZ02dqx/gWq",
+      "organization": "ISRO",
+      "createdAt": "2026-06-14T17:13:27.738Z",
+      "updatedAt": "2026-06-14T17:13:27.738Z"
     }
   ],
   "satelliteimages": [
     {
-      "_id": "54416d72-884f-4bce-9859-826d46226b6e",
-      "satelliteId": "sat-4",
+      "_id": "3412ff17-7e12-4758-b780-1c510d7f69c5",
+      "satelliteId": "sat-11",
       "imageUrl": "/images/earth_observation_1.jpg",
       "location": "Mediterranean Sea Coastline",
       "imageType": "Earth Observation",
       "status": "nominal",
-      "aiSummary": "NOAA-19 observation nominal. High-density structures verified. Cloud coverage 8%.",
-      "createdAt": "2026-06-13T21:27:35.231Z",
-      "updatedAt": "2026-06-13T21:27:35.231Z"
+      "aiSummary": "ENVISAT observation nominal. High-density structures verified. Cloud coverage 8%.",
+      "createdAt": "2026-06-14T17:12:02.306Z",
+      "updatedAt": "2026-06-14T17:12:02.306Z"
     }
   ],
   "conjunctionevents": [
     {
-      "_id": "c379814e-1f26-4588-a290-b13c27704b80",
-      "satellite_id": "sat-4",
-      "satellite_name": "NOAA-19",
-      "threat_object_id": "debris-48291",
-      "threat_object_name": "Space Debris 48291",
-      "threat_object_type": "Space Debris",
+      "_id": "775c0ed9-1b49-4d33-8ae1-919ee327c604",
+      "satellite_id": "sat-3",
+      "satellite_name": "HUBBLE SPACE TELESCOPE",
+      "threat_object_id": "debris-custom",
+      "threat_object_name": "Space Debris 11163",
+      "threat_object_type": "Rocket Fragment",
       "data_source": "CelesTrak",
       "tracking_sources": [
         "Space-Track",
@@ -666,28 +651,28 @@
       "last_updated_minutes_ago": 14,
       "confidence_status": "GREEN",
       "time_to_closest_approach_minutes": 37,
-      "closest_approach_time": "2026-06-13T22:04:34.991Z",
-      "miss_distance_meters": 120,
-      "collision_probability_ratio": "1 in 4,500",
-      "collision_probability_decimal": 0.000222,
-      "relative_velocity_kms": 13.8,
+      "closest_approach_time": "2026-06-14T17:50:37.463Z",
+      "miss_distance_meters": 80,
+      "collision_probability_ratio": "1 in 13",
+      "collision_probability_decimal": 0.07710133501024119,
+      "relative_velocity_kms": 6.9,
       "object_uncertainty": "Low",
       "normalized_collision_probability": 1,
       "normalized_miss_distance_inverse": 0.88,
       "normalized_relative_velocity": 0.92,
       "normalized_tca_urgency": 0.79,
-      "classification_score": 72,
-      "threat_level": "HIGH",
+      "classification_score": 76,
+      "threat_level": "CRITICAL",
       "status": "active",
       "loop_cycle": 3,
-      "createdAt": "2026-06-13T21:27:35.012Z",
-      "updatedAt": "2026-06-13T21:27:35.012Z"
+      "createdAt": "2026-06-14T17:13:37.626Z",
+      "updatedAt": "2026-06-14T17:13:37.626Z"
     }
   ],
   "maneuveroptions": [
     {
-      "_id": "7ac8129b-1ae6-4801-b5d0-dd4d0bae03b6",
-      "conjunction_id": "c379814e-1f26-4588-a290-b13c27704b80",
+      "_id": "e5f9af5d-aff3-4f52-84da-5d4c3edf503f",
+      "conjunction_id": "775c0ed9-1b49-4d33-8ae1-919ee327c604",
       "option_code": "OP-A",
       "name": "Along-Track Burn",
       "maneuver_type": "Prograde/Retrograde",
@@ -698,7 +683,6 @@
       "fuel_label": "Very Low",
       "safety_score": 91,
       "new_miss_distance_km": 2.8,
-      "margin": 161,
       "mission_delay_minutes": 25,
       "tasks_lost": 2,
       "tasks_affected": 2,
@@ -706,19 +690,19 @@
       "ground_station_dependency": "Bengaluru / Hyderabad",
       "risk_after_maneuver": "LOW",
       "deorbit_reserve_status": "SAFE",
-      "fuel_after_maneuver_kg": 179,
+      "fuel_after_maneuver_kg": 309,
       "required_deorbit_reserve_kg": 18,
-      "reserve_margin_kg": 161,
+      "reserve_margin_kg": 291,
       "blocked": false,
       "blocked_reason": "",
       "regulatory_status": "COMPLIANT",
       "recommended": false,
-      "createdAt": "2026-06-13T21:27:35.062Z",
-      "updatedAt": "2026-06-13T21:27:35.062Z"
+      "createdAt": "2026-06-14T17:13:37.703Z",
+      "updatedAt": "2026-06-14T17:13:37.703Z"
     },
     {
-      "_id": "9284bc30-c3da-482b-8282-bcad2b0423d1",
-      "conjunction_id": "c379814e-1f26-4588-a290-b13c27704b80",
+      "_id": "38cf0b4e-db5a-4973-a528-3c24d9184405",
+      "conjunction_id": "775c0ed9-1b49-4d33-8ae1-919ee327c604",
       "option_code": "OP-B",
       "name": "Radial Burn",
       "maneuver_type": "Radial In/Out",
@@ -729,7 +713,6 @@
       "fuel_label": "Low",
       "safety_score": 94,
       "new_miss_distance_km": 3.4,
-      "margin": 158,
       "mission_delay_minutes": 18,
       "tasks_lost": 1,
       "tasks_affected": 1,
@@ -737,19 +720,19 @@
       "ground_station_dependency": "Hyderabad",
       "risk_after_maneuver": "LOW",
       "deorbit_reserve_status": "SAFE",
-      "fuel_after_maneuver_kg": 176,
+      "fuel_after_maneuver_kg": 306,
       "required_deorbit_reserve_kg": 18,
-      "reserve_margin_kg": 158,
+      "reserve_margin_kg": 288,
       "blocked": false,
       "blocked_reason": "",
       "regulatory_status": "COMPLIANT",
       "recommended": true,
-      "createdAt": "2026-06-13T21:27:35.089Z",
-      "updatedAt": "2026-06-13T21:27:35.089Z"
+      "createdAt": "2026-06-14T17:13:37.735Z",
+      "updatedAt": "2026-06-14T17:13:37.735Z"
     },
     {
-      "_id": "d7a4c13b-c7af-412e-8dd0-3f75e79477e9",
-      "conjunction_id": "c379814e-1f26-4588-a290-b13c27704b80",
+      "_id": "02d86724-1320-49f9-b672-61c388d5f37a",
+      "conjunction_id": "775c0ed9-1b49-4d33-8ae1-919ee327c604",
       "option_code": "OP-C",
       "name": "Cross-Track Burn",
       "maneuver_type": "Normal/Antinormal",
@@ -760,7 +743,6 @@
       "fuel_label": "Medium",
       "safety_score": 99,
       "new_miss_distance_km": 7.2,
-      "margin": 154,
       "mission_delay_minutes": 40,
       "tasks_lost": 4,
       "tasks_affected": 4,
@@ -768,139 +750,15 @@
       "ground_station_dependency": "Bengaluru",
       "risk_after_maneuver": "VERY LOW",
       "deorbit_reserve_status": "SAFE",
-      "fuel_after_maneuver_kg": 172,
+      "fuel_after_maneuver_kg": 302,
       "required_deorbit_reserve_kg": 18,
-      "reserve_margin_kg": 154,
+      "reserve_margin_kg": 284,
       "blocked": false,
       "blocked_reason": "",
       "regulatory_status": "COMPLIANT",
       "recommended": false,
-      "createdAt": "2026-06-13T21:27:35.112Z",
-      "updatedAt": "2026-06-13T21:27:35.112Z"
-    },
-    {
-      "_id": "e6b2196b-9cb9-4f6b-9136-a90194a0adc6",
-      "conjunction_id": "c379814e-1f26-4588-a290-b13c27704b80",
-      "option_code": "OP-D",
-      "name": "Combined Burn",
-      "maneuver_type": "Combined Vectors",
-      "purpose": "Precision Maneuver",
-      "good_for": "Accurate trajectory offset",
-      "delta_v_ms": 0.11,
-      "fuel_cost_kg": 6,
-      "fuel_label": "Medium",
-      "safety_score": 97,
-      "new_miss_distance_km": 5.1,
-      "margin": 156,
-      "mission_delay_minutes": 35,
-      "tasks_lost": 2,
-      "tasks_affected": 2,
-      "battery_impact_percent": 22,
-      "ground_station_dependency": "Hyderabad",
-      "risk_after_maneuver": "VERY LOW",
-      "deorbit_reserve_status": "SAFE",
-      "fuel_after_maneuver_kg": 174,
-      "required_deorbit_reserve_kg": 18,
-      "reserve_margin_kg": 156,
-      "blocked": false,
-      "blocked_reason": "",
-      "regulatory_status": "COMPLIANT",
-      "recommended": false,
-      "createdAt": "2026-06-13T21:27:35.136Z",
-      "updatedAt": "2026-06-13T21:27:35.136Z"
-    },
-    {
-      "_id": "567f5059-a6fb-41bc-a82b-bf08fbea3c16",
-      "conjunction_id": "c379814e-1f26-4588-a290-b13c27704b80",
-      "option_code": "OP-E",
-      "name": "Delayed Burn",
-      "maneuver_type": "Delayed Response",
-      "purpose": "Hold for tracking update",
-      "good_for": "Waiting for new sensor pass",
-      "delta_v_ms": 0.06,
-      "fuel_cost_kg": 3,
-      "fuel_label": "Low",
-      "safety_score": 86,
-      "new_miss_distance_km": 1.9,
-      "margin": 159,
-      "mission_delay_minutes": 20,
-      "tasks_lost": 1,
-      "tasks_affected": 1,
-      "battery_impact_percent": 15,
-      "ground_station_dependency": "Svalbard",
-      "risk_after_maneuver": "MEDIUM until data update",
-      "deorbit_reserve_status": "SAFE",
-      "fuel_after_maneuver_kg": 177,
-      "required_deorbit_reserve_kg": 18,
-      "reserve_margin_kg": 159,
-      "blocked": false,
-      "blocked_reason": "",
-      "regulatory_status": "COMPLIANT",
-      "recommended": false,
-      "createdAt": "2026-06-13T21:27:35.160Z",
-      "updatedAt": "2026-06-13T21:27:35.160Z"
-    },
-    {
-      "_id": "575962ad-bf2c-4df8-bf57-91348e7c1f55",
-      "conjunction_id": "c379814e-1f26-4588-a290-b13c27704b80",
-      "option_code": "OP-F",
-      "name": "No Burn / Monitor Only",
-      "maneuver_type": "Passive tracking",
-      "purpose": "Zero delta-V profile",
-      "good_for": "Preserving fuel, high risk tolerance",
-      "delta_v_ms": 0,
-      "fuel_cost_kg": 0,
-      "fuel_label": "None",
-      "safety_score": 55,
-      "new_miss_distance_km": 0.12,
-      "margin": 162,
-      "mission_delay_minutes": 0,
-      "tasks_lost": 0,
-      "tasks_affected": 0,
-      "battery_impact_percent": 0,
-      "ground_station_dependency": "None",
-      "risk_after_maneuver": "MEDIUM",
-      "deorbit_reserve_status": "SAFE",
-      "fuel_after_maneuver_kg": 180,
-      "required_deorbit_reserve_kg": 18,
-      "reserve_margin_kg": 162,
-      "blocked": false,
-      "blocked_reason": "",
-      "regulatory_status": "COMPLIANT",
-      "recommended": false,
-      "createdAt": "2026-06-13T21:27:35.179Z",
-      "updatedAt": "2026-06-13T21:27:35.179Z"
-    },
-    {
-      "_id": "8d4ae58f-deb7-4df1-9a0e-eb1183d93718",
-      "conjunction_id": "c379814e-1f26-4588-a290-b13c27704b80",
-      "option_code": "OP-G",
-      "name": "Safe Mode + Maneuver",
-      "maneuver_type": "Emergency payload shutoff",
-      "purpose": "Maximum safety recovery",
-      "good_for": "Extreme space weather or secondary risks",
-      "delta_v_ms": 0.12,
-      "fuel_cost_kg": 32,
-      "fuel_label": "Extreme",
-      "safety_score": 98,
-      "new_miss_distance_km": 6.8,
-      "margin": 130,
-      "mission_delay_minutes": 60,
-      "tasks_lost": 3,
-      "tasks_affected": 3,
-      "battery_impact_percent": 40,
-      "ground_station_dependency": "Hyderabad",
-      "risk_after_maneuver": "MINIMAL",
-      "deorbit_reserve_status": "SAFE",
-      "fuel_after_maneuver_kg": 148,
-      "required_deorbit_reserve_kg": 18,
-      "reserve_margin_kg": 130,
-      "blocked": false,
-      "blocked_reason": "",
-      "regulatory_status": "COMPLIANT",
-      "recommended": false,
-      "createdAt": "2026-06-13T21:27:35.206Z",
-      "updatedAt": "2026-06-13T21:27:35.206Z"
+      "createdAt": "2026-06-14T17:13:37.774Z",
+      "updatedAt": "2026-06-14T17:13:37.774Z"
     }
   ],
   "operatordecisions": [],
@@ -3316,6 +3174,312 @@
       },
       "createdAt": "2026-06-13T21:40:17.646Z",
       "updatedAt": "2026-06-13T21:40:17.646Z"
+    },
+    {
+      "_id": "be136e5a-31db-4f59-bdb2-f480b40ff414",
+      "missionName": "IgnisGuard LEO Tracker",
+      "objective": "Monitor forest fires in India",
+      "status": "PLANNING",
+      "healthScore": 100,
+      "confidenceScore": 96,
+      "missionType": "Disaster Monitoring",
+      "duration": {
+        "value": 5,
+        "unit": "Years"
+      },
+      "orbit": {
+        "orbitType": "Sun-Synchronous Orbit (SSO)",
+        "altitude": 650,
+        "inclination": 97.98,
+        "eccentricity": 0.00012,
+        "raan": 120.45,
+        "orbitalPeriod": 97.6,
+        "repeatCycle": 14,
+        "explanations": {
+          "selection": "Orbital parameters optimized for Disaster Monitoring missions.",
+          "altitude": "Altitude of 650 km balances atmospheric drag decay and imaging resolution requirements.",
+          "inclination": "Inclination of 97.98° satisfies the ground track sweep requirements."
+        }
+      },
+      "payloads": [
+        {
+          "name": "Infrared Optical Scanner (MWIR/LWIR)",
+          "purpose": "Thermal anomaly detection",
+          "mass": 45,
+          "power": 120,
+          "dataRate": 150,
+          "resolution": "2.0m",
+          "accuracy": "0.2K",
+          "confidence": 95,
+          "rationale": "High thermal sensitivity required to spot forest hot-spots through smoke covers."
+        },
+        {
+          "name": "Multispectral Camera Array",
+          "purpose": "Canopy destruction assessment",
+          "mass": 35,
+          "power": 80,
+          "dataRate": 200,
+          "resolution": "0.5m",
+          "accuracy": "95%",
+          "confidence": 93,
+          "rationale": "Visible spectrum mapping helps calculate vegetation index (NDVI) decay."
+        },
+        {
+          "name": "Atmospheric Radiometer",
+          "purpose": "Aerosol emissions tracking",
+          "mass": 22,
+          "power": 40,
+          "dataRate": 50,
+          "resolution": "15km",
+          "accuracy": "0.01 ppm",
+          "confidence": 89,
+          "rationale": "Measures greenhouse carbon and monoxide plumes released by forest fires."
+        }
+      ],
+      "observationPlan": {
+        "targets": [
+          {
+            "name": "Amazon Rainforest Basin",
+            "lat": -3.46,
+            "lon": -62.21,
+            "priority": "CRITICAL",
+            "freq": "3 passes/day",
+            "reason": "Active fire zones detection",
+            "lighting": "Daylight Optimal",
+            "weather": "High sensitivity to cloudcover",
+            "dataVolume": 220
+          },
+          {
+            "name": "Australian Eucalypt Woodlands",
+            "lat": -25.27,
+            "lon": 133.77,
+            "priority": "HIGH",
+            "freq": "2 passes/day",
+            "reason": "Seasonal brushfire surveillance",
+            "lighting": "High Sun Angle",
+            "weather": "Moderate sensitivity",
+            "dataVolume": 180
+          },
+          {
+            "name": "Siberian Taiga Zone",
+            "lat": 61.38,
+            "lon": 98.85,
+            "priority": "MEDIUM",
+            "freq": "1 pass/day",
+            "reason": "Boreal forest heat trace",
+            "lighting": "Low Sun Angle",
+            "weather": "High sensitivity",
+            "dataVolume": 120
+          }
+        ],
+        "revisitFrequency": "12 hours",
+        "lightingConditions": "Daylight optimal, low solar angle filters active",
+        "solarElevation": "10-50 degrees",
+        "seasonalEffects": "Monsoon cloudcovers and polar shadow filters applied",
+        "schedule": []
+      },
+      "launchPlan": {
+        "launchVehicle": "Falcon 9 Block 5",
+        "launchSite": "Vandenberg Space Force Base, SLC-4E",
+        "launchReadinessDate": "2026-12-11",
+        "windows": {
+          "primary": "06:00 UTC",
+          "backup": "T+24h",
+          "emergency": "T+72h"
+        }
+      },
+      "weatherRisk": {
+        "weatherAssessments": {
+          "windLimit": "35 knots",
+          "rain": "1.2 mm/hr (LOW RISK)",
+          "cloudCover": "35% (MODERATE RISK)",
+          "lightning": "No active ionization cells detected",
+          "temperature": "18°C"
+        },
+        "riskLevel": "High",
+        "bufferDays": 5,
+        "updatedLaunchDate": "2026-12-16"
+      },
+      "groundSegment": {
+        "groundStations": [
+          {
+            "name": "Svalbard Satellite Station",
+            "country": "Norway",
+            "lat": "78.23",
+            "lon": "15.40",
+            "visibilityWindow": "14 passes/day",
+            "contactDuration": "9.5 min",
+            "downlinkCapacity": "450 Mbps",
+            "priority": "CRITICAL",
+            "coverageScore": 92
+          },
+          {
+            "name": "ISRO Bengaluru Station",
+            "country": "India",
+            "lat": "13.03",
+            "lon": "77.51",
+            "visibilityWindow": "5 passes/day",
+            "contactDuration": "7.2 min",
+            "downlinkCapacity": "150 Mbps",
+            "priority": "HIGH",
+            "coverageScore": 78
+          }
+        ]
+      },
+      "communicationPlan": {
+        "frequencyBand": "Ka-Band",
+        "downlinkCapacity": "250 Mbps",
+        "uplinkCapacity": "2 Mbps",
+        "modulationMethod": "QPSK/8PSK coherent demodulation",
+        "signalStrength": "-110 dBm nominal",
+        "linkMargin": "4.2 dB",
+        "availability": "99.8%",
+        "coverageDescription": "Optimized downlink link budget."
+      },
+      "orbitInsertion": {
+        "burns": [
+          {
+            "phase": "LEO Injection Burn (Perigee)",
+            "time": "T+15m",
+            "deltaV": "128 m/s",
+            "duration": "32s",
+            "fuelUsed": "18 kg",
+            "velocityBefore": "7.788 km/s",
+            "velocityAfter": "7.916 km/s"
+          },
+          {
+            "phase": "Orbit Circularization Burn (Apogee)",
+            "time": "T+46m",
+            "deltaV": "126 m/s",
+            "duration": "31s",
+            "fuelUsed": "17 kg",
+            "velocityBefore": "7.409 km/s",
+            "velocityAfter": "7.535 km/s"
+          }
+        ]
+      },
+      "fuelBudget": {
+        "allocations": {
+          "injection": 36,
+          "raising": 12,
+          "keeping": 20,
+          "avoidance": 6,
+          "disposal": 6
+        },
+        "totalFuelMargin": 73
+      },
+      "powerBudget": {
+        "solarPower": {
+          "arraySize": 6,
+          "peak": 1800,
+          "average": 810
+        },
+        "battery": {
+          "capacity": 110,
+          "chargingTime": 65,
+          "dod": 45
+        },
+        "powerBudget": [
+          {
+            "mode": "Survival Mode",
+            "load": 120
+          },
+          {
+            "mode": "Observational Target Mode",
+            "load": 1260
+          },
+          {
+            "mode": "Downlink Mode",
+            "load": 900
+          }
+        ]
+      },
+      "eclipseSchedule": {
+        "eclipsePeriods": [
+          {
+            "start": "T+15m",
+            "end": "T+50m",
+            "dropAh": "13.2 Ah",
+            "status": "STABLE"
+          },
+          {
+            "start": "T+113m",
+            "end": "T+148m",
+            "dropAh": "13.2 Ah",
+            "status": "STABLE"
+          }
+        ],
+        "remainingPowerMargin": "28.5%"
+      },
+      "dataBudget": {
+        "generatedPerOrbit": 351,
+        "stored": 512,
+        "downlinked": 128,
+        "storageRemaining": 384
+      },
+      "altitudeProfile": {
+        "altitudes": {
+          "initial": 200,
+          "transfer": "650 km (Hohmann Transfer)",
+          "operational": 650,
+          "disposal": 180,
+          "decayRate": "0.2 km/month",
+          "stationKeepingTrigger": "635 km"
+        }
+      },
+      "riskAnalysis": {
+        "risks": [
+          {
+            "risk": "Debris Track Conjunction Hazard",
+            "prob": "Medium (8%)",
+            "impact": "CRITICAL",
+            "mitigation": "CORTEX collision avoidance radial maneuvers"
+          },
+          {
+            "risk": "Downlink Multipath Interference",
+            "prob": "Low (2%)",
+            "impact": "MEDIUM",
+            "mitigation": "Deploy high-gain active tracking feeds"
+          },
+          {
+            "risk": "Solar Storm Radiation Exposure",
+            "prob": "Low (4%)",
+            "impact": "HIGH",
+            "mitigation": "Instrument safe-mode shutoffs"
+          }
+        ],
+        "overallRiskScore": 64
+      },
+      "satelliteSpecs": {
+        "busType": "LEO-Class Platform",
+        "dryMass": 240,
+        "propellantMass": 80,
+        "wetMass": 320,
+        "dimensions": "1.4m x 1.1m x 1.7m",
+        "adcs": "3-axis reaction wheels, star trackers, and magnetometers",
+        "propulsion": "Monopropellant chemical hydrazine thruster array",
+        "obc": "Radiation-hardened OBC with 512GB NAND flash storage",
+        "thermal": "Passive multi-layer thermal insulation with active heater strips"
+      },
+      "engineeringAssumptions": {
+        "dragCoeff": "Cd = 2.2",
+        "isp": "Isp = 220s",
+        "gsElevationMask": "10 degrees minimum elevation",
+        "solarEfficiency": "29.5% GaAs Multi-Junction",
+        "batteryChemistry": "Lithium-Ion space-qualified chemistry",
+        "atmosphericDensityModel": "MSISE-90 atmospheric model"
+      },
+      "confidenceScores": {
+        "orbitDesign": 95,
+        "payloadPlanning": 94,
+        "powerAnalysis": 92,
+        "fuelSizing": 93,
+        "commLink": 91,
+        "scheduleFeasibility": 90,
+        "launchMatch": 95
+      },
+      "createdAt": "2026-06-14T17:04:05.386Z",
+      "updatedAt": "2026-06-14T17:04:05.386Z"
     }
   ],
   "projectinfos": [
@@ -3470,6 +3634,25 @@
       "confidenceScore": 99,
       "createdAt": "2026-06-13T21:40:17.673Z",
       "updatedAt": "2026-06-13T21:40:17.673Z"
+    },
+    {
+      "_id": "9ced66bb-07af-4a29-bad2-a3f5612c8a95",
+      "missionId": "be136e5a-31db-4f59-bdb2-f480b40ff414",
+      "projectName": "IgnisGuard LEO Tracker",
+      "missionGoal": "Monitor forest fires in India",
+      "category": "Disaster Monitoring",
+      "duration": "5 Years",
+      "targetUsers": "Aerospace research, climate analysts, emergency response groups",
+      "targetRegion": "Amazon Rainforest Basin, Australian Eucalypt Woodlands, Siberian Taiga Zone",
+      "constraints": [
+        "Launch dry mass max: 1500 kg",
+        "Power solar peak > 1200 W",
+        "Ground footprint accuracy < 1.0m"
+      ],
+      "outcome": "Real-time observational footprint coverage & anomaly telemetry delivery",
+      "confidenceScore": 96,
+      "createdAt": "2026-06-14T17:04:05.415Z",
+      "updatedAt": "2026-06-14T17:04:05.415Z"
     }
   ],
   "orbitdesigns": [
@@ -3616,6 +3799,24 @@
       },
       "createdAt": "2026-06-13T21:40:17.694Z",
       "updatedAt": "2026-06-13T21:40:17.695Z"
+    },
+    {
+      "_id": "91d05721-c54e-4193-8995-b3ea1066a740",
+      "missionId": "be136e5a-31db-4f59-bdb2-f480b40ff414",
+      "orbitType": "Sun-Synchronous Orbit (SSO)",
+      "altitude": 650,
+      "inclination": 97.98,
+      "eccentricity": 0.00012,
+      "orbitalPeriod": 97.6,
+      "repeatCycle": 14,
+      "revisitFrequency": "12 hours",
+      "explanations": {
+        "selection": "Orbital parameters optimized for Disaster Monitoring missions.",
+        "altitude": "Altitude of 650 km balances atmospheric drag decay and imaging resolution requirements.",
+        "inclination": "Inclination of 97.98° satisfies the ground track sweep requirements."
+      },
+      "createdAt": "2026-06-14T17:04:05.442Z",
+      "updatedAt": "2026-06-14T17:04:05.442Z"
     }
   ],
   "payloads": [
@@ -3948,6 +4149,51 @@
       "rationale": "Identifies minor water flows indicating deep thermal ice decay.",
       "createdAt": "2026-06-13T21:40:17.745Z",
       "updatedAt": "2026-06-13T21:40:17.745Z"
+    },
+    {
+      "_id": "8f9daea4-c436-42b4-83aa-0bc18393e52d",
+      "missionId": "be136e5a-31db-4f59-bdb2-f480b40ff414",
+      "name": "Infrared Optical Scanner (MWIR/LWIR)",
+      "purpose": "Thermal anomaly detection",
+      "mass": 45,
+      "power": 120,
+      "dataRate": 150,
+      "resolution": "2.0m",
+      "accuracy": "0.2K",
+      "confidence": 95,
+      "rationale": "High thermal sensitivity required to spot forest hot-spots through smoke covers.",
+      "createdAt": "2026-06-14T17:04:05.471Z",
+      "updatedAt": "2026-06-14T17:04:05.471Z"
+    },
+    {
+      "_id": "806e2ab4-4c0c-4b93-8533-3bc12b6a7f00",
+      "missionId": "be136e5a-31db-4f59-bdb2-f480b40ff414",
+      "name": "Multispectral Camera Array",
+      "purpose": "Canopy destruction assessment",
+      "mass": 35,
+      "power": 80,
+      "dataRate": 200,
+      "resolution": "0.5m",
+      "accuracy": "95%",
+      "confidence": 93,
+      "rationale": "Visible spectrum mapping helps calculate vegetation index (NDVI) decay.",
+      "createdAt": "2026-06-14T17:04:05.500Z",
+      "updatedAt": "2026-06-14T17:04:05.500Z"
+    },
+    {
+      "_id": "6007a428-ae57-4418-9d49-ba257c0e2514",
+      "missionId": "be136e5a-31db-4f59-bdb2-f480b40ff414",
+      "name": "Atmospheric Radiometer",
+      "purpose": "Aerosol emissions tracking",
+      "mass": 22,
+      "power": 40,
+      "dataRate": 50,
+      "resolution": "15km",
+      "accuracy": "0.01 ppm",
+      "confidence": 89,
+      "rationale": "Measures greenhouse carbon and monoxide plumes released by forest fires.",
+      "createdAt": "2026-06-14T17:04:05.523Z",
+      "updatedAt": "2026-06-14T17:04:05.523Z"
     }
   ],
   "observationtargets": [
@@ -4214,6 +4460,39 @@
       "freq": "1 pass/day",
       "createdAt": "2026-06-13T21:40:17.812Z",
       "updatedAt": "2026-06-13T21:40:17.812Z"
+    },
+    {
+      "_id": "3d1de413-8178-4c66-a16c-1b38d6569c3a",
+      "missionId": "be136e5a-31db-4f59-bdb2-f480b40ff414",
+      "name": "Amazon Rainforest Basin",
+      "lat": -3.46,
+      "lon": -62.21,
+      "priority": "CRITICAL",
+      "freq": "3 passes/day",
+      "createdAt": "2026-06-14T17:04:05.549Z",
+      "updatedAt": "2026-06-14T17:04:05.549Z"
+    },
+    {
+      "_id": "f5d6964f-8ac6-48c3-9dce-18960f8235ec",
+      "missionId": "be136e5a-31db-4f59-bdb2-f480b40ff414",
+      "name": "Australian Eucalypt Woodlands",
+      "lat": -25.27,
+      "lon": 133.77,
+      "priority": "HIGH",
+      "freq": "2 passes/day",
+      "createdAt": "2026-06-14T17:04:05.575Z",
+      "updatedAt": "2026-06-14T17:04:05.575Z"
+    },
+    {
+      "_id": "6347f373-f559-46ec-b7b1-8c66a4d6b570",
+      "missionId": "be136e5a-31db-4f59-bdb2-f480b40ff414",
+      "name": "Siberian Taiga Zone",
+      "lat": 61.38,
+      "lon": 98.85,
+      "priority": "MEDIUM",
+      "freq": "1 pass/day",
+      "createdAt": "2026-06-14T17:04:05.603Z",
+      "updatedAt": "2026-06-14T17:04:05.603Z"
     }
   ],
   "groundstations": [
@@ -4437,6 +4716,32 @@
       "blackout": "2.1%",
       "createdAt": "2026-06-13T21:40:17.860Z",
       "updatedAt": "2026-06-13T21:40:17.860Z"
+    },
+    {
+      "_id": "ef9e3c1e-3798-4159-89e1-25a6d9c4cce2",
+      "missionId": "be136e5a-31db-4f59-bdb2-f480b40ff414",
+      "name": "Svalbard Satellite Station",
+      "lat": "78.23",
+      "lon": "15.40",
+      "visibilityWindow": "14 passes/day",
+      "contactStart": "T+12.4m",
+      "contactEnd": "T+21.9m",
+      "blackout": "2.1%",
+      "createdAt": "2026-06-14T17:04:05.629Z",
+      "updatedAt": "2026-06-14T17:04:05.629Z"
+    },
+    {
+      "_id": "3a2f8720-6346-4abe-beb5-acb75c017835",
+      "missionId": "be136e5a-31db-4f59-bdb2-f480b40ff414",
+      "name": "ISRO Bengaluru Station",
+      "lat": "13.03",
+      "lon": "77.51",
+      "visibilityWindow": "5 passes/day",
+      "contactStart": "T+12.4m",
+      "contactEnd": "T+21.9m",
+      "blackout": "2.1%",
+      "createdAt": "2026-06-14T17:04:05.656Z",
+      "updatedAt": "2026-06-14T17:04:05.656Z"
     }
   ],
   "communicationplans": [
@@ -4551,6 +4856,20 @@
       "coverageDescription": "Optimized downlink link budget.",
       "createdAt": "2026-06-13T21:40:17.884Z",
       "updatedAt": "2026-06-13T21:40:17.884Z"
+    },
+    {
+      "_id": "b8fc33da-8f1a-4c9f-8778-252c0b9d7fe2",
+      "missionId": "be136e5a-31db-4f59-bdb2-f480b40ff414",
+      "frequencyBand": "Ka-Band",
+      "downlinkCapacity": "250 Mbps",
+      "uplinkCapacity": "2 Mbps",
+      "modulationMethod": "QPSK/8PSK coherent demodulation",
+      "signalStrength": "-110 dBm nominal",
+      "linkMargin": "4.2 dB",
+      "availability": "99.8%",
+      "coverageDescription": "Optimized downlink link budget.",
+      "createdAt": "2026-06-14T17:04:05.674Z",
+      "updatedAt": "2026-06-14T17:04:05.674Z"
     }
   ],
   "tradeoffoptions": [
@@ -4961,6 +5280,57 @@
       "recommended": false,
       "createdAt": "2026-06-13T21:40:17.969Z",
       "updatedAt": "2026-06-13T21:40:17.969Z"
+    },
+    {
+      "_id": "4baf95ad-3712-4935-be80-38002bd8c1b8",
+      "missionId": "be136e5a-31db-4f59-bdb2-f480b40ff414",
+      "tier": "Budget",
+      "costLevel": "$45M - $60M",
+      "orbit": "LEO Circular @ 550km",
+      "payload": "Infrared Optical Scanner (MWIR/LWIR)",
+      "revisitFrequency": "48 hours",
+      "missionLifetime": "2 Years",
+      "riskLevel": "HIGH",
+      "dataVolume": "50 GB/day",
+      "groundStationRequirement": "1 Station Only",
+      "successProbability": 62,
+      "recommended": false,
+      "createdAt": "2026-06-14T17:04:05.701Z",
+      "updatedAt": "2026-06-14T17:04:05.701Z"
+    },
+    {
+      "_id": "419fb418-74cb-4229-87f3-09564ceaf288",
+      "missionId": "be136e5a-31db-4f59-bdb2-f480b40ff414",
+      "tier": "Balanced",
+      "costLevel": "$85M - $110M",
+      "orbit": "Sun-Synchronous Orbit (SSO) @ 650km",
+      "payload": "Infrared Optica, Multispectral C, Atmospheric Rad",
+      "revisitFrequency": "12 hours",
+      "missionLifetime": "5 Years",
+      "riskLevel": "MEDIUM",
+      "dataVolume": "250 GB/day",
+      "groundStationRequirement": "2 Dedicated Stations",
+      "successProbability": 88,
+      "recommended": true,
+      "createdAt": "2026-06-14T17:04:05.729Z",
+      "updatedAt": "2026-06-14T17:04:05.729Z"
+    },
+    {
+      "_id": "4c7c4b14-fdf0-458e-b3d4-62a00998491a",
+      "missionId": "be136e5a-31db-4f59-bdb2-f480b40ff414",
+      "tier": "Premium",
+      "costLevel": "$180M - $230M",
+      "orbit": "3x LEO Constellation Plane @ 650km",
+      "payload": "Active SAR + Hyper-spectral Array",
+      "revisitFrequency": "Real-time (<1 hour)",
+      "missionLifetime": "8 Years",
+      "riskLevel": "LOW",
+      "dataVolume": "1.2 TB/day",
+      "groundStationRequirement": "Deep Space / Global Uplink Web",
+      "successProbability": 95,
+      "recommended": false,
+      "createdAt": "2026-06-14T17:04:05.755Z",
+      "updatedAt": "2026-06-14T17:04:05.755Z"
     }
   ],
   "whatifsimulations": [
@@ -5395,6 +5765,33 @@
       },
       "createdAt": "2026-06-13T21:40:17.995Z",
       "updatedAt": "2026-06-13T21:40:17.995Z"
+    },
+    {
+      "_id": "6dfbb10d-7b96-4c50-a29f-9832bde12666",
+      "missionId": "be136e5a-31db-4f59-bdb2-f480b40ff414",
+      "inputs": {
+        "budget": 50,
+        "duration": 5,
+        "revisit": 12,
+        "payloadMass": 48,
+        "powerLimit": 1800,
+        "stations": 2,
+        "riskTolerance": "MEDIUM",
+        "launchDelay": 0,
+        "orbitAltitude": 650
+      },
+      "outputs": {
+        "orbitSuitability": 94,
+        "payloadFeasibility": 92,
+        "fuelBudget": 73,
+        "powerBudget": 90,
+        "groundStationAvailability": 85,
+        "scheduleConflicts": 1,
+        "successScore": 96,
+        "costImpact": 0
+      },
+      "createdAt": "2026-06-14T17:04:05.776Z",
+      "updatedAt": "2026-06-14T17:04:05.776Z"
     }
   ],
   "conflictdetections": [
@@ -5621,6 +6018,34 @@
       ],
       "createdAt": "2026-06-13T21:40:18.020Z",
       "updatedAt": "2026-06-13T21:40:18.020Z"
+    },
+    {
+      "_id": "5e5902cd-98fa-4691-b783-63ee550cd4d9",
+      "missionId": "be136e5a-31db-4f59-bdb2-f480b40ff414",
+      "conflicts": [
+        {
+          "id": "conf-1",
+          "type": "Observation Overlap",
+          "time": "T+04:12 UTC",
+          "severity": "CRITICAL",
+          "affectedEvent": "Observational scan at Amazon Rainforest Basin",
+          "reason": "Active payloads eclipse window overlap. Observing during shadow drop causes battery degradation.",
+          "recommendation": "Move observation window forward by 42 minutes to coordinate with solar charge peaks.",
+          "fixed": false
+        },
+        {
+          "id": "conf-2",
+          "type": "Downlink Bottleneck",
+          "time": "T+09:45 UTC",
+          "severity": "WARNING",
+          "affectedEvent": "Ka-Band Telemetry Downlink Pass",
+          "reason": "Payload generated data overflow (128GB) exceeds Svalbard station capacity (96GB) in this orbit.",
+          "recommendation": "Switch transmission stream to Bengaluru gateway backup link, adding 18% capacity.",
+          "fixed": false
+        }
+      ],
+      "createdAt": "2026-06-14T17:04:05.801Z",
+      "updatedAt": "2026-06-14T17:04:05.801Z"
     }
   ],
   "missionsuccessscores": [
@@ -5767,6 +6192,24 @@
       },
       "createdAt": "2026-06-13T21:40:18.042Z",
       "updatedAt": "2026-06-13T21:40:18.042Z"
+    },
+    {
+      "_id": "f4ed30a3-77ea-44ce-8924-383c41760151",
+      "missionId": "be136e5a-31db-4f59-bdb2-f480b40ff414",
+      "overallScore": 96,
+      "breakdown": {
+        "launchReadiness": 94,
+        "orbitSuitability": 96,
+        "payloadReliability": 90,
+        "fuelMargin": 73,
+        "powerMargin": 88,
+        "commAvailability": 92,
+        "gsCoverage": 84,
+        "scheduleRobustness": 90,
+        "riskExposure": 86
+      },
+      "createdAt": "2026-06-14T17:04:05.825Z",
+      "updatedAt": "2026-06-14T17:04:05.825Z"
     }
   ],
   "constellationplans": [
@@ -6321,6 +6764,75 @@
       ],
       "createdAt": "2026-06-13T21:40:18.070Z",
       "updatedAt": "2026-06-13T21:40:18.070Z"
+    },
+    {
+      "_id": "f15883a6-2271-4a96-b5a0-f7d6adf860f6",
+      "missionId": "be136e5a-31db-4f59-bdb2-f480b40ff414",
+      "currentSatellites": 1,
+      "recommendedSatellites": 6,
+      "planes": 3,
+      "satsPerPlane": 2,
+      "coverageImprovement": "88% Revisit Delay Reduction",
+      "costIncrease": "+$120M Deployment Cost",
+      "riskReduction": "System-level redundancy active",
+      "timeline": [
+        {
+          "phase": "Initial Deployment",
+          "sats": 1,
+          "revisit": "24-hour revisit",
+          "duration": "M1-M3"
+        },
+        {
+          "phase": "Tranche-1 Growth",
+          "sats": 3,
+          "revisit": "8-hour revisit",
+          "duration": "M4-M12"
+        },
+        {
+          "phase": "Target Constellation",
+          "sats": 6,
+          "revisit": "3-hour revisit",
+          "duration": "M13-M24"
+        },
+        {
+          "phase": "Full global coverage",
+          "sats": 12,
+          "revisit": "Near-real-time",
+          "duration": "M25-M36"
+        }
+      ],
+      "growthScenarios": [
+        {
+          "sats": 1,
+          "revisit": "24-hour",
+          "planes": 1,
+          "coverage": "Global Day-Passes Only",
+          "cost": "Base Sizing"
+        },
+        {
+          "sats": 3,
+          "revisit": "8-hour",
+          "planes": 1,
+          "coverage": "High-Latitude Focus",
+          "cost": "+$40M"
+        },
+        {
+          "sats": 6,
+          "revisit": "3-hour",
+          "planes": 3,
+          "coverage": "Continuous Latitude Coverage",
+          "cost": "+$120M"
+        },
+        {
+          "sats": 12,
+          "revisit": "Near-real-time",
+          "planes": 4,
+          "coverage": "100% Target Revisit cover",
+          "cost": "+$240M"
+        }
+      ],
+      "createdAt": "2026-06-14T17:04:05.849Z",
+      "updatedAt": "2026-06-14T17:04:05.849Z"
     }
   ],
   "scheduleevents": [
@@ -7203,6 +7715,116 @@
       "gsVisibility": "Autonomous MCF",
       "createdAt": "2026-06-13T21:40:18.328Z",
       "updatedAt": "2026-06-13T21:40:18.328Z"
+    },
+    {
+      "_id": "43c002f5-0bc1-45fb-8cb1-d6d0a98d349f",
+      "missionId": "be136e5a-31db-4f59-bdb2-f480b40ff414",
+      "time": "T-24h",
+      "activity": "Final Launch Readiness Check",
+      "fuelCost": 0,
+      "powerCost": 5,
+      "gsVisibility": "Nominal",
+      "createdAt": "2026-06-14T17:04:05.870Z",
+      "updatedAt": "2026-06-14T17:04:05.870Z"
+    },
+    {
+      "_id": "59b08848-7979-4985-b005-b4e7992cf3bf",
+      "missionId": "be136e5a-31db-4f59-bdb2-f480b40ff414",
+      "time": "T-0h",
+      "activity": "Rocket Liftoff & Flight Propagation",
+      "fuelCost": 0,
+      "powerCost": 10,
+      "gsVisibility": "Continuous Tracking",
+      "createdAt": "2026-06-14T17:04:05.895Z",
+      "updatedAt": "2026-06-14T17:04:05.895Z"
+    },
+    {
+      "_id": "92365dc0-7a15-447e-a704-d9dd09a51db4",
+      "missionId": "be136e5a-31db-4f59-bdb2-f480b40ff414",
+      "time": "T+15m",
+      "activity": "Spacecraft Injection & Fairing Separation",
+      "fuelCost": 35,
+      "powerCost": 15,
+      "gsVisibility": "Bengaluru Gateway",
+      "createdAt": "2026-06-14T17:04:05.919Z",
+      "updatedAt": "2026-06-14T17:04:05.919Z"
+    },
+    {
+      "_id": "45694a2b-9dcc-4f1a-9913-fc4c4c6c25be",
+      "missionId": "be136e5a-31db-4f59-bdb2-f480b40ff414",
+      "time": "T+45m",
+      "activity": "Solar Arrays Deploy & Charge Check",
+      "fuelCost": 5,
+      "powerCost": -800,
+      "gsVisibility": "Mauritius station",
+      "createdAt": "2026-06-14T17:04:05.942Z",
+      "updatedAt": "2026-06-14T17:04:05.942Z"
+    },
+    {
+      "_id": "c4bf6036-f592-4064-90b1-e726f60ae4b4",
+      "missionId": "be136e5a-31db-4f59-bdb2-f480b40ff414",
+      "time": "T+1.5h",
+      "activity": "Orbit Alignment Insertion Burn",
+      "fuelCost": 15,
+      "powerCost": 200,
+      "gsVisibility": "ISRO Bengaluru",
+      "createdAt": "2026-06-14T17:04:05.966Z",
+      "updatedAt": "2026-06-14T17:04:05.966Z"
+    },
+    {
+      "_id": "48c79343-7624-44ce-b4b5-67192b926c68",
+      "missionId": "be136e5a-31db-4f59-bdb2-f480b40ff414",
+      "time": "T+3h",
+      "activity": "Payload Subsystems Power Activation",
+      "fuelCost": 0,
+      "powerCost": 150,
+      "gsVisibility": "Svalbard Network",
+      "createdAt": "2026-06-14T17:04:05.990Z",
+      "updatedAt": "2026-06-14T17:04:05.990Z"
+    },
+    {
+      "_id": "dac2be0e-584a-4833-a590-242f319a34f3",
+      "missionId": "be136e5a-31db-4f59-bdb2-f480b40ff414",
+      "time": "T+5h",
+      "activity": "Calibration Target Spot Scan Checks",
+      "fuelCost": 2,
+      "powerCost": 120,
+      "gsVisibility": "Nominal",
+      "createdAt": "2026-06-14T17:04:06.017Z",
+      "updatedAt": "2026-06-14T17:04:06.017Z"
+    },
+    {
+      "_id": "b64dbce1-115c-46a3-8553-bfd1d8ade600",
+      "missionId": "be136e5a-31db-4f59-bdb2-f480b40ff414",
+      "time": "T+8h",
+      "activity": "Active Target Observation: Amazon Rainforest Basin",
+      "fuelCost": 0,
+      "powerCost": 240,
+      "gsVisibility": "In-Sight",
+      "createdAt": "2026-06-14T17:04:06.042Z",
+      "updatedAt": "2026-06-14T17:04:06.042Z"
+    },
+    {
+      "_id": "1f3c04b7-d734-4894-9d0d-eb07cff964c7",
+      "missionId": "be136e5a-31db-4f59-bdb2-f480b40ff414",
+      "time": "T+10h",
+      "activity": "Ka-Band High-Rate Telemetry Downlink",
+      "fuelCost": 0,
+      "powerCost": 180,
+      "gsVisibility": "Svalbard Station",
+      "createdAt": "2026-06-14T17:04:06.064Z",
+      "updatedAt": "2026-06-14T17:04:06.064Z"
+    },
+    {
+      "_id": "02ba3a57-70de-499f-8ec0-64d1d1c5640f",
+      "missionId": "be136e5a-31db-4f59-bdb2-f480b40ff414",
+      "time": "T+12h",
+      "activity": "Payload Instrument Safe-mode & Health Check",
+      "fuelCost": 0,
+      "powerCost": 40,
+      "gsVisibility": "Autonomous MCF",
+      "createdAt": "2026-06-14T17:04:06.086Z",
+      "updatedAt": "2026-06-14T17:04:06.086Z"
     }
   ],
   "riskassessments": []

@@ -81,6 +81,8 @@ interface CortexModuleProps {
   setSharedExpandedPanels?: React.Dispatch<React.SetStateAction<Record<number, boolean>>>;
   sharedActiveDetailStage?: number;
   setSharedActiveDetailStage?: React.Dispatch<React.SetStateAction<number>>;
+  autoStartSimulation?: boolean;
+  onSimulationStarted?: () => void;
 }
 
 interface ToastMessage {
@@ -103,7 +105,9 @@ export const CortexModule: React.FC<CortexModuleProps> = (props) => {
     onRunWhatIf,
     onSendCommand,
     demoStep,
-    onNavigate
+    onNavigate,
+    autoStartSimulation,
+    onSimulationStarted
   } = props;
 
   // Page UI State
@@ -175,6 +179,7 @@ export const CortexModule: React.FC<CortexModuleProps> = (props) => {
   const [localActiveConj, setLocalActiveConj] = useState<any>(null);
   const activeConj = props.sharedActiveConj !== undefined ? props.sharedActiveConj : localActiveConj;
   const setActiveConj = props.setSharedActiveConj !== undefined ? props.setSharedActiveConj : setLocalActiveConj;
+  const currentSatName = activeConj?.satellite_name || activeSatellite;
 
   const [maneuverOptions, setManeuverOptions] = useState<any[]>([]);
   const [localSelectedOptionId, setLocalSelectedOptionId] = useState<string>('OP-B');
@@ -367,14 +372,17 @@ export const CortexModule: React.FC<CortexModuleProps> = (props) => {
       setStageLoading({ 1: true });
       addToast('Simulating LEO environment scanning...', 'info');
 
-      const res = await fetch('/api/cortex/conjunction/simulate', { method: 'POST' });
-      const conj = await res.json();
-      setActiveConj(conj);
+      let conj = activeConj;
+      if (!conj) {
+        const res = await fetch('/api/cortex/conjunction/simulate', { method: 'POST' });
+        conj = await res.json();
+        setActiveConj(conj);
+      }
 
       setStageLoading({ 1: false });
       setStageStates(prev => ({ ...prev, 1: 'completed', 2: 'active' }));
       setExpandedPanels({ 1: true, 2: true });
-      addToast('Stage 1: Threat Vector Traced between Sentinel-2A and Debris 48291', 'warning');
+      addToast(`Stage 1: Threat Vector Traced between ${conj.satellite_name || 'Sentinel-2A'} and ${conj.threat_object_name || 'Debris 48291'}`, 'warning');
 
       // Stage 2 Auto-run (0.8s)
       setTimeout(async () => {
@@ -386,7 +394,7 @@ export const CortexModule: React.FC<CortexModuleProps> = (props) => {
         setTimeout(() => {
           setStageStates(prev => ({ ...prev, 3: 'completed', 4: 'active' }));
           setExpandedPanels(prev => ({ ...prev, 3: false, 4: true }));
-          addToast('Stage 3: Threat level classified as HIGH (Score: 72/100)', 'warning');
+          addToast(`Stage 3: Threat level classified as ${conj.threat_level || 'HIGH'} (Score: 72/100)`, 'warning');
 
           // Stage 4 Auto-run (0.8s)
           setTimeout(() => {
@@ -438,6 +446,14 @@ export const CortexModule: React.FC<CortexModuleProps> = (props) => {
       addToast('Failed to trigger simulation.', 'error');
     }
   };
+
+  // Auto-start simulation if triggered from Debris Intel redirection
+  useEffect(() => {
+    if (autoStartSimulation && activeConj && cortexStatus === 'STANDBY') {
+      if (onSimulationStarted) onSimulationStarted();
+      handleSimulateThreat();
+    }
+  }, [autoStartSimulation, activeConj, cortexStatus]);
 
   const handleRequestTracking = () => {
     addToast('Requesting urgent tracking update pass from CelesTrak...', 'info');
@@ -1192,7 +1208,7 @@ export const CortexModule: React.FC<CortexModuleProps> = (props) => {
               'text-cyber-green'
             }`}>{cortexStatus}</span>
           </div>
-          <div className="hidden sm:block">SAT: <span className="text-slate-200 font-bold">{activeSatellite}</span></div>
+          <div className="hidden sm:block">SAT: <span className="text-slate-200 font-bold">{currentSatName}</span></div>
           <div className="hidden md:block">HEALTH: <span className="text-cyber-green font-bold">94%</span></div>
           <div>FUEL: <span className="text-slate-200 font-bold">{fuelRemaining.toFixed(1)} kg</span></div>
           <div className="hidden sm:block">BATTERY: <span className="text-slate-200 font-bold">78%</span></div>
@@ -1273,7 +1289,7 @@ export const CortexModule: React.FC<CortexModuleProps> = (props) => {
                     <span className="text-cyber-green font-bold">NOMINAL</span>
                   </div>
                   <div className="grid grid-cols-2 gap-2 text-[10.5px]">
-                    <div><span className="text-gray-500">Name:</span> <strong className="text-slate-200">{activeSatellite}</strong></div>
+                    <div><span className="text-gray-500">Name:</span> <strong className="text-slate-200">{currentSatName}</strong></div>
                     <div><span className="text-gray-500">NORAD ID:</span> <strong className="text-slate-200">41335</strong></div>
                     <div><span className="text-gray-500">Altitude:</span> <strong className="text-slate-200">786.2 km</strong></div>
                     <div><span className="text-gray-500">Velocity:</span> <strong className="text-slate-200">7.53 km/s</strong></div>
@@ -1289,12 +1305,12 @@ export const CortexModule: React.FC<CortexModuleProps> = (props) => {
                     <span className="text-cyber-red font-bold animate-pulse">HIGH RISK</span>
                   </div>
                   <div className="grid grid-cols-2 gap-2 text-[10.5px]">
-                    <div><span className="text-gray-500">Object ID:</span> <strong className="text-slate-200">Debris 48291</strong></div>
-                    <div><span className="text-gray-500">Object Type:</span> <strong className="text-slate-300">Rocket Fragment</strong></div>
-                    <div><span className="text-gray-500">Est. Mass:</span> <strong className="text-slate-200">120 &plusmn; 25 kg</strong></div>
-                    <div><span className="text-gray-500">Rel Velocity:</span> <strong className="text-cyber-red">13.8 km/s</strong></div>
-                    <div><span className="text-gray-500">Conjunction Pc:</span> <strong className="text-cyber-orange">1 in 4,500</strong></div>
-                    <div><span className="text-gray-500">Miss Distance:</span> <strong className="text-cyber-red">120 meters</strong></div>
+                    <div><span className="text-gray-500">Object ID:</span> <strong className="text-slate-200">{activeConj?.threat_object_name || 'Debris 48291'}</strong></div>
+                    <div><span className="text-gray-500">Object Type:</span> <strong className="text-slate-300">{activeConj?.threat_object_type || 'Rocket Fragment'}</strong></div>
+                    <div><span className="text-gray-500">Est. Mass:</span> <strong className="text-slate-200">{activeConj?.est_mass || '120 ± 25 kg'}</strong></div>
+                    <div><span className="text-gray-500">Rel Velocity:</span> <strong className="text-cyber-red">{activeConj?.relative_velocity ? `${activeConj.relative_velocity} km/s` : '13.8 km/s'}</strong></div>
+                    <div><span className="text-gray-500">Conjunction Pc:</span> <strong className="text-cyber-orange">{activeConj?.probability !== undefined ? (typeof activeConj.probability === 'number' ? `1 in ${Math.round(1 / activeConj.probability).toLocaleString()}` : activeConj.probability) : '1 in 4,500'}</strong></div>
+                    <div><span className="text-gray-500">Miss Distance:</span> <strong className="text-cyber-red">{activeConj?.distance_km ? `${(activeConj.distance_km * 1000).toFixed(0)} meters` : '120 meters'}</strong></div>
                   </div>
                 </div>
               </div>
@@ -1404,7 +1420,7 @@ export const CortexModule: React.FC<CortexModuleProps> = (props) => {
                                   <div className="grid grid-cols-2 md:grid-cols-4 gap-3 text-[11px] leading-relaxed">
                                     <div>
                                       <span className="text-gray-500 uppercase block text-[8.5px]">Satellite</span>
-                                      <span className="text-slate-100 font-bold">{activeSatellite}</span>
+                                      <span className="text-slate-100 font-bold">{currentSatName}</span>
                                     </div>
                                     <div>
                                       <span className="text-gray-500 uppercase block text-[8.5px]">Threat Object</span>
@@ -1412,23 +1428,23 @@ export const CortexModule: React.FC<CortexModuleProps> = (props) => {
                                     </div>
                                     <div>
                                       <span className="text-gray-500 uppercase block text-[8.5px]">Time to closest approach</span>
-                                      <span className="text-cyber-orange font-bold animate-pulse">37 minutes</span>
+                                      <span className="text-cyber-orange font-bold animate-pulse">{activeConj.closest_approach_time || '37 minutes'}</span>
                                     </div>
                                     <div>
                                       <span className="text-gray-500 uppercase block text-[8.5px]">Miss Distance</span>
-                                      <span className="text-slate-100 font-bold">120 meters</span>
+                                      <span className="text-slate-100 font-bold">{activeConj.distance_km ? `${(activeConj.distance_km * 1000).toFixed(0)} meters` : '120 meters'}</span>
                                     </div>
                                     <div>
                                       <span className="text-gray-500 uppercase block text-[8.5px]">Collision Probability</span>
-                                      <span className="text-cyber-red font-bold">1 in 4,500</span>
+                                      <span className="text-cyber-red font-bold">{activeConj.probability !== undefined ? (typeof activeConj.probability === 'number' ? `1 in ${Math.round(1 / activeConj.probability).toLocaleString()}` : activeConj.probability) : '1 in 4,500'}</span>
                                     </div>
                                     <div>
                                       <span className="text-gray-500 uppercase block text-[8.5px]">Relative Velocity</span>
-                                      <span className="text-slate-100 font-bold">13.8 km/s</span>
+                                      <span className="text-slate-100 font-bold">{activeConj.relative_velocity ? `${activeConj.relative_velocity} km/s` : '13.8 km/s'}</span>
                                     </div>
                                     <div>
                                       <span className="text-gray-500 uppercase block text-[8.5px]">Threat Level</span>
-                                      <span className="bg-cyber-red/20 border border-cyber-red/40 text-cyber-red font-bold px-1.5 py-0.5 rounded text-[9.5px] inline-block mt-0.5 uppercase tracking-wider">HIGH</span>
+                                      <span className="bg-cyber-red/20 border border-cyber-red/40 text-cyber-red font-bold px-1.5 py-0.5 rounded text-[9.5px] inline-block mt-0.5 uppercase tracking-wider">{activeConj.risk_level || 'HIGH'}</span>
                                     </div>
                                     <div>
                                       <span className="text-gray-500 uppercase block text-[8.5px]">Data Source</span>
@@ -1463,7 +1479,7 @@ export const CortexModule: React.FC<CortexModuleProps> = (props) => {
                                     </button>
                                     <button
                                       onClick={() => {
-                                        addToast(`Operator notification dispatched for Sentinel-2A / Space Debris 48291 collision event.`, 'warning');
+                                        addToast(`Operator notification dispatched for ${currentSatName} / ${activeConj.threat_object_name || 'Space Debris 48291'} collision event.`, 'warning');
                                       }}
                                       className="bg-slate-900 border border-slate-800 text-cyber-blue font-bold px-2.5 py-1 rounded uppercase hover:border-slate-700 tracking-wider text-[10px] transition-all"
                                     >
@@ -1605,22 +1621,22 @@ export const CortexModule: React.FC<CortexModuleProps> = (props) => {
                                       <tbody className="divide-y divide-slate-900/50 text-slate-300">
                                         <tr>
                                           <td className="py-2">Collision Probability</td>
-                                          <td className="py-2">1 in 4,500</td>
+                                          <td className="py-2">{activeConj?.probability !== undefined ? (typeof activeConj.probability === 'number' ? `1 in ${Math.round(1 / activeConj.probability).toLocaleString()}` : activeConj.probability) : '1 in 4,500'}</td>
                                           <td className="py-2 text-right text-cyber-red font-bold">HIGH</td>
                                         </tr>
                                         <tr>
                                           <td className="py-2">Miss Distance</td>
-                                          <td className="py-2">120 m</td>
+                                          <td className="py-2">{activeConj?.distance_km ? `${(activeConj.distance_km * 1000).toFixed(0)} meters` : '120 meters'}</td>
                                           <td className="py-2 text-right text-cyber-red font-bold">CRITICAL</td>
                                         </tr>
                                         <tr>
                                           <td className="py-2">Time to Closest Approach</td>
-                                          <td className="py-2">37 min</td>
+                                          <td className="py-2">{activeConj?.closest_approach_time || '37 min'}</td>
                                           <td className="py-2 text-right text-cyber-red font-bold">HIGH</td>
                                         </tr>
                                         <tr>
                                           <td className="py-2">Relative Velocity</td>
-                                          <td className="py-2">13.8 km/s</td>
+                                          <td className="py-2">{activeConj?.relative_velocity ? `${activeConj.relative_velocity} km/s` : '13.8 km/s'}</td>
                                           <td className="py-2 text-right text-cyber-red font-bold">SEVERE</td>
                                         </tr>
                                         <tr>
@@ -1640,7 +1656,7 @@ export const CortexModule: React.FC<CortexModuleProps> = (props) => {
                                   <div className="bg-slate-900/40 p-3.5 rounded-lg border border-slate-850 flex flex-col items-center justify-center text-center space-y-1">
                                     <span className="text-gray-500 uppercase text-[8.5px] font-bold">Final Classification</span>
                                     <span className="bg-cyber-red/20 border border-cyber-red/40 text-cyber-red font-black px-3.5 py-0.5 rounded text-[11px] tracking-wider uppercase shadow-[0_0_10px_rgba(255,0,85,0.15)] animate-pulse">
-                                      THREAT LEVEL: HIGH
+                                      THREAT LEVEL: {activeConj?.risk_level || 'HIGH'}
                                     </span>
                                     <p className="text-[9.5px] text-slate-400 mt-1 max-w-md font-sans">
                                       Reason: Low miss distance + high relative velocity + medium data confidence
@@ -1665,10 +1681,10 @@ export const CortexModule: React.FC<CortexModuleProps> = (props) => {
                                         <div className="space-y-1">
                                           <div className="flex justify-between text-[10px]">
                                             <span className="text-gray-400">Fuel Before Maneuver</span>
-                                            <span className="text-slate-200 font-bold">48 kg</span>
+                                            <span className="text-slate-200 font-bold">{fuelRemaining.toFixed(1)} kg</span>
                                           </div>
                                           <div className="h-1.5 w-full bg-slate-900 rounded overflow-hidden">
-                                            <div className="h-full bg-cyber-blue" style={{ width: '48%' }} />
+                                            <div className="h-full bg-cyber-blue" style={{ width: `${(fuelRemaining / 100) * 100}%` }} />
                                           </div>
                                         </div>
 
@@ -1685,10 +1701,10 @@ export const CortexModule: React.FC<CortexModuleProps> = (props) => {
                                         <div className="space-y-1">
                                           <div className="flex justify-between text-[10px]">
                                             <span className="text-gray-400">Fuel After Maneuver</span>
-                                            <span className="text-slate-200 font-bold">44 kg</span>
+                                            <span className="text-slate-200 font-bold">{(fuelRemaining - 4).toFixed(1)} kg</span>
                                           </div>
                                           <div className="h-1.5 w-full bg-slate-900 rounded overflow-hidden">
-                                            <div className="h-full bg-cyber-blue" style={{ width: '44%' }} />
+                                            <div className="h-full bg-cyber-blue" style={{ width: `${((fuelRemaining - 4) / 100) * 100}%` }} />
                                           </div>
                                         </div>
 
@@ -1804,9 +1820,9 @@ export const CortexModule: React.FC<CortexModuleProps> = (props) => {
                                         
                                         <div className="mt-3 text-gray-500">Current Assessment:</div>
                                         <div className="grid grid-cols-2 gap-x-2 text-slate-300 mt-1">
-                                          <span>Fuel After Maneuver:</span><span className="font-bold text-slate-100">44.0 kg</span>
+                                          <span>Fuel After Maneuver:</span><span className="font-bold text-slate-100">{(fuelRemaining - 4).toFixed(1)} kg</span>
                                           <span>Required Reserve:</span><span className="font-bold text-slate-100">18.0 kg</span>
-                                          <span>Margin:</span><span className="font-bold text-cyber-green">+26.0 kg</span>
+                                          <span>Margin:</span><span className="font-bold text-cyber-green">+{(fuelRemaining - 4 - 18).toFixed(1)} kg</span>
                                           <span>Status:</span><span className="font-bold text-cyber-green uppercase">SAFE ✓</span>
                                         </div>
                                       </div>
@@ -1839,7 +1855,7 @@ export const CortexModule: React.FC<CortexModuleProps> = (props) => {
                                         </div>
 
                                         <div className="text-[10px] space-y-1 font-sans text-slate-400 text-left leading-normal">
-                                          <div><span className="w-2 h-2 inline-block bg-cyber-blue/50 border border-cyber-blue mr-1.5 rounded" /><strong>Ops Fuel:</strong> For CAM burns (44kg)</div>
+                                          <div><span className="w-2 h-2 inline-block bg-cyber-blue/50 border border-cyber-blue mr-1.5 rounded" /><strong>Ops Fuel:</strong> For CAM burns ({(fuelRemaining - 4).toFixed(1)}kg)</div>
                                           <div><span className="w-2 h-2 inline-block bg-cyber-orange/50 border border-cyber-orange mr-1.5 rounded" /><strong>Buffer:</strong> Warning buffer (18–22kg)</div>
                                           <div><span className="w-2 h-2 inline-block bg-cyber-red/50 border border-cyber-red mr-1.5 rounded" /><strong>Deorbit Floor:</strong> Hard floor (18kg limit)</div>
                                         </div>
@@ -1865,18 +1881,18 @@ export const CortexModule: React.FC<CortexModuleProps> = (props) => {
                               <p className="text-slate-400">Runs multi-criteria scoring to choose which constellation satellite should maneuver.</p>
                               {status !== 'locked' && (
                                 <div className="bg-slate-950 border border-slate-900 p-4 rounded-xl space-y-4 shadow-md text-left animate-fadeIn">
-                                  <div className="text-[10px] text-gray-500 uppercase font-black tracking-widest border-b border-slate-900 pb-1.5">ARBITRATION ANALYSIS: Sentinel-2A vs ImagingSat-07</div>
+                                  <div className="text-[10px] text-gray-500 uppercase font-black tracking-widest border-b border-slate-900 pb-1.5">ARBITRATION ANALYSIS: {currentSatName} vs ImagingSat-07</div>
 
                                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                     {/* Sat A */}
                                     <div className="bg-slate-900/40 p-3 rounded-lg border border-slate-850">
-                                      <h5 className="font-bold text-slate-200 uppercase text-[10.5px] mb-2">Satellite A — Sentinel-2A</h5>
+                                      <h5 className="font-bold text-slate-200 uppercase text-[10.5px] mb-2">Satellite A — {currentSatName}</h5>
                                       <div className="grid grid-cols-2 gap-y-1.5 text-[10.5px] text-slate-400">
-                                        <span>Fuel Budget:</span><span className="font-bold text-slate-200">48 kg</span>
+                                        <span>Fuel Budget:</span><span className="font-bold text-slate-200">{fuelRemaining.toFixed(1)} kg</span>
                                         <span>Mission Priority:</span><span className="font-bold text-cyber-red">HIGH</span>
                                         <span>Maneuver Cost:</span><span className="font-bold text-slate-200">4 kg</span>
-                                        <span>Fuel After:</span><span className="font-bold text-slate-200">44 kg</span>
-                                        <span>Reserve Margin:</span><span className="font-bold text-cyber-green">+26 kg</span>
+                                        <span>Fuel After:</span><span className="font-bold text-slate-200">{(fuelRemaining - 4).toFixed(1)} kg</span>
+                                        <span>Reserve Margin:</span><span className="font-bold text-cyber-green">+{(fuelRemaining - 4 - 18).toFixed(1)} kg</span>
                                         <span>GS Visibility:</span><span className="font-bold text-slate-200">YES</span>
                                         <span>Arbitration Score:</span><span className="font-bold text-slate-200">72/100</span>
                                       </div>
@@ -1903,7 +1919,7 @@ export const CortexModule: React.FC<CortexModuleProps> = (props) => {
                                     <div className="text-[10px] text-cyber-blue font-bold uppercase tracking-wide">ARBITRATION RECOMMENDATION</div>
                                     <div className="text-slate-100 font-bold text-[11.5px]">ImagingSat-07 recommended to maneuver.</div>
                                     <p className="text-[10.5px] text-slate-400 font-sans leading-normal">
-                                      Reason: Higher fuel margin (+48 kg vs +26 kg), lower mission priority, lower maneuver cost (2 kg vs 4 kg), equivalent ground visibility.
+                                      Reason: Higher fuel margin (+48 kg vs +{(fuelRemaining - 4 - 18).toFixed(1)} kg), lower mission priority, lower maneuver cost (2 kg vs 4 kg), equivalent ground visibility.
                                     </p>
                                     <div className="text-[9.5px] text-gray-500 uppercase font-black pt-1">
                                       Arbitration Score Confidence: <span className="text-cyber-green">89%</span>
@@ -2037,7 +2053,7 @@ export const CortexModule: React.FC<CortexModuleProps> = (props) => {
                                         <strong>Recommends:</strong> <span className="text-cyber-blue font-bold">Option A — Along-Track Burn</span>
                                       </div>
                                       <p className="text-[10px] text-slate-400 font-sans leading-relaxed">
-                                        Lowest fuel consumption at 0.05 m/s. Preserves 26 kg margin above deorbit reserve. Extends operational lifetime by approximately 8 additional weeks.
+                                        Lowest fuel consumption at 0.05 m/s. Preserves {(fuelRemaining - 4 - 18).toFixed(1)} kg margin above deorbit reserve. Extends operational lifetime by approximately 8 additional weeks.
                                       </p>
                                       <div className="text-[9.5px] text-gray-500 uppercase font-black">
                                         Confidence: <span className="text-cyber-green">84%</span>
@@ -2108,7 +2124,7 @@ export const CortexModule: React.FC<CortexModuleProps> = (props) => {
                                     </div>
 
                                     <div className="pt-2 border-t border-slate-800 text-[11px] text-slate-300 leading-relaxed font-sans">
-                                      <strong>Verdict:</strong> Radial Burn achieves the best weighted balance across all three objectives. Safety score of 94% exceeds mission threshold. Fuel remains 26 kg above deorbit reserve. Only one observation task is lost — the flood monitoring pass is preserved, which is the highest-priority active task.
+                                      <strong>Verdict:</strong> Radial Burn achieves the best weighted balance across all three objectives. Safety score of 94% exceeds mission threshold. Fuel remains {(fuelRemaining - 4 - 18).toFixed(1)} kg above deorbit reserve. Only one observation task is lost — the flood monitoring pass is preserved, which is the highest-priority active task.
                                     </div>
                                     
                                     <div className="flex items-center justify-between text-[9px] text-gray-500 uppercase font-bold pt-1">
@@ -2134,7 +2150,7 @@ export const CortexModule: React.FC<CortexModuleProps> = (props) => {
                                     <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-[11px] text-slate-300 pt-1.5 border-t border-slate-850">
                                       <div>✓ Reduces collision risk by 98% (Pc: 1/4,500 → 1/2,100,000)</div>
                                       <div>✓ Uses only 4 kg fuel (low cost)</div>
-                                      <div>✓ Keeps fuel 26 kg above deorbit reserve floor</div>
+                                      <div>✓ Keeps fuel {(fuelRemaining - 4).toFixed(1)} kg above deorbit reserve floor</div>
                                       <div>✓ Delays only 1 task (agriculture scan, low priority)</div>
                                       <div>✓ Next ground station contact maintained at 18:40 IST</div>
                                       <div>✓ Mission success score maintained at 94%</div>
@@ -2509,7 +2525,7 @@ export const CortexModule: React.FC<CortexModuleProps> = (props) => {
                                           <tbody className="divide-y divide-slate-850/50 text-slate-300">
                                             <tr>
                                               <td className="p-2 font-bold text-gray-400">Miss Distance</td>
-                                              <td className="p-2 text-slate-300">120 m</td>
+                                              <td className="p-2 text-slate-300">{activeConj?.distance_km ? `${(activeConj.distance_km * 1000).toFixed(0)} meters` : '120 meters'}</td>
                                               <td className="p-2 text-cyber-green font-bold">3.4 km</td>
                                             </tr>
                                             <tr>
@@ -2519,13 +2535,13 @@ export const CortexModule: React.FC<CortexModuleProps> = (props) => {
                                             </tr>
                                             <tr>
                                               <td className="p-2 font-bold text-gray-400">Collision Pc</td>
-                                              <td className="p-2 text-cyber-red font-semibold">1/4,500</td>
+                                              <td className="p-2 text-cyber-red font-semibold">{activeConj?.probability !== undefined ? (typeof activeConj.probability === 'number' ? `1 in ${Math.round(1 / activeConj.probability).toLocaleString()}` : activeConj.probability) : '1 in 4,500'}</td>
                                               <td className="p-2 text-cyber-green font-bold">1/2,100,000</td>
                                             </tr>
                                             <tr>
                                               <td className="p-2 font-bold text-gray-400">Remaining Fuel</td>
-                                              <td className="p-2 text-slate-300">48.0 kg</td>
-                                              <td className="p-2 text-cyber-blue font-bold">44.0 kg</td>
+                                              <td className="p-2 text-slate-300">{fuelRemaining.toFixed(1)} kg</td>
+                                              <td className="p-2 text-cyber-blue font-bold">{(fuelRemaining - 4).toFixed(1)} kg</td>
                                             </tr>
                                             <tr>
                                               <td className="p-2 font-bold text-gray-400">Mission Delay</td>
@@ -2555,7 +2571,7 @@ export const CortexModule: React.FC<CortexModuleProps> = (props) => {
                                   <div className="grid grid-cols-2 md:grid-cols-5 gap-3.5 text-[10.5px] bg-slate-900/60 p-2.5 rounded-lg border border-slate-850">
                                     <div>
                                       <span className="text-gray-500 block text-[8px] uppercase">Fuel Remaining</span>
-                                      <strong className="text-slate-200">{replanningData.inputs?.fuel_remaining || 44} kg</strong>
+                                      <strong className="text-slate-200">{replanningData.inputs?.fuel_remaining || (fuelRemaining - 4).toFixed(1)} kg</strong>
                                     </div>
                                     <div>
                                       <span className="text-gray-500 block text-[8px] uppercase">Deorbit reserve</span>
@@ -2563,7 +2579,7 @@ export const CortexModule: React.FC<CortexModuleProps> = (props) => {
                                     </div>
                                     <div>
                                       <span className="text-gray-500 block text-[8px] uppercase">Available Fuel</span>
-                                      <strong className="text-cyber-green">26 kg</strong>
+                                      <strong className="text-cyber-green">{(fuelRemaining - 4 - 18).toFixed(1)} kg</strong>
                                     </div>
                                     <div>
                                       <span className="text-gray-500 block text-[8px] uppercase">Battery Level</span>
@@ -2638,7 +2654,7 @@ export const CortexModule: React.FC<CortexModuleProps> = (props) => {
 
                                   <div className="bg-slate-900 p-2.5 rounded-lg border border-slate-850 text-[10px] leading-normal text-slate-400 font-mono text-left">
                                     <span className="text-cyber-blue font-black uppercase text-[8.5px] block mb-1">Constraint propagation details</span>
-                                    "44 kg remaining → 18 kg reserve floor → 26 kg available → tasks ranked by priority/fuel-cost ratio → infeasible tasks dropped from bottom up."
+                                    "{(fuelRemaining - 4).toFixed(1)} kg remaining → 18 kg reserve floor → {(fuelRemaining - 4 - 18).toFixed(1)} kg available → tasks ranked by priority/fuel-cost ratio → infeasible tasks dropped from bottom up."
                                   </div>
                                 </div>
                               ) : (

@@ -78,6 +78,7 @@ interface MissionHealingModuleProps {
   sharedFuelRemaining: number;
   sharedSelectedOptionId: string;
   onNavigate: (page: any) => void;
+  isVisible?: boolean;
 }
 
 export const MissionHealingModule: React.FC<MissionHealingModuleProps> = ({
@@ -88,7 +89,8 @@ export const MissionHealingModule: React.FC<MissionHealingModuleProps> = ({
   sharedManeuverCompleted,
   sharedFuelRemaining,
   sharedSelectedOptionId,
-  onNavigate
+  onNavigate,
+  isVisible
 }) => {
   // Simulation states
   const [isRunning, setIsRunning] = useState<boolean>(false);
@@ -97,6 +99,11 @@ export const MissionHealingModule: React.FC<MissionHealingModuleProps> = ({
   const [isCoordinatorFailed, setIsCoordinatorFailed] = useState<boolean>(false);
   const [coordinatorId, setCoordinatorId] = useState<string>('SAT-02');
   const [reElectionActive, setReElectionActive] = useState<boolean>(false);
+
+  const simStepRef = useRef(simStep);
+  const coordinatorIdRef = useRef(coordinatorId);
+  useEffect(() => { simStepRef.current = simStep; }, [simStep]);
+  useEffect(() => { coordinatorIdRef.current = coordinatorId; }, [coordinatorId]);
 
   // Payload terminal typewriter state
   const [gemText, setGemText] = useState<string>('{}');
@@ -161,7 +168,7 @@ export const MissionHealingModule: React.FC<MissionHealingModuleProps> = ({
     
     // Clear log and push initial entry
     setLogLines([
-      { timestamp: 'T+00.0s', message: 'CORTEX: Threat Conjunction identified on SAT-04 path.', type: 'critical' }
+      { timestamp: 'T+00.0s', message: `CORTEX: Threat Conjunction identified on ${activeConjunction?.satellite_name || 'SAT-04'} path.`, type: 'critical' }
     ]);
   };
 
@@ -170,28 +177,43 @@ export const MissionHealingModule: React.FC<MissionHealingModuleProps> = ({
     if (activeConjunction) {
       const isPostBurn = activeConjunction.status === 'mitigated' || activeConjunction.status === 'resolved' || sharedManeuverCompleted;
       
-      if (sharedCycleState === 'DETECTION' || sharedCycleState === 'ANALYSIS' || sharedCycleState === 'DEBATE' || sharedCycleState === 'SANDBOX') {
-        // Stage 1: Threat detected
-        setSimStep(1);
+      if (sharedCycleState === 'DETECTION') {
+        // Stage 1: Threat detected - keep healing in standby (paused)
         setIsRunning(false);
+        setSimStep(1);
         setElapsed(0);
         setGemText('{}');
         setHexCells([]);
         setCandidates(INITIAL_CANDIDATES.map(c => ({ ...c, status: 'STANDBY' })));
         setLogLines([
-          { timestamp: 'T+00.0s', message: `CORTEX: Threat Conjunction alert active on ${activeConjunction.satellite_a || 'SAT-04'} path. Relative Velocity: 13.8 km/s.`, type: 'critical' }
+          { timestamp: 'T+00.0s', message: `CORTEX: Threat Conjunction alert active on ${activeConjunction.satellite_name || activeConjunction.satellite_a || 'SAT-04'} path. Relative Velocity: ${(activeConjunction.relative_velocity || 13.8).toFixed(1)} km/s.`, type: 'critical' }
         ]);
+      } else if (sharedCycleState === 'ANALYSIS' || sharedCycleState === 'DEBATE' || sharedCycleState === 'SANDBOX') {
+        // Stage 2-3+: Auto-start healing simulation when Cortex enters Stage 2-3 (ANALYSIS phase)
+        if (!isRunning && simStep < 2) {
+          setIsRunning(true);
+          setSimStep(1);
+          setElapsed(0);
+          setGemText('{}');
+          setHexCells([]);
+          setCandidates(INITIAL_CANDIDATES.map(c => ({ ...c, status: 'STANDBY' })));
+          setLogLines([
+            { timestamp: 'T+00.0s', message: `CORTEX: Threat Conjunction alert active on ${activeConjunction.satellite_name || activeConjunction.satellite_a || 'SAT-04'} path. Relative Velocity: ${(activeConjunction.relative_velocity || 13.8).toFixed(1)} km/s.`, type: 'critical' }
+          ]);
+        }
       } else if (sharedCycleState === 'EXECUTION' && !isPostBurn) {
         // Stage 2: Burn active
-        setSimStep(2);
-        setIsRunning(true);
-        setLogLines(l => {
-          if (l.some(x => x.message.includes('Maneuver burn initiated'))) return l;
-          return [
-            ...l,
-            { timestamp: 'T+00.4s', message: `CAM Executed: Thrusters firing on ${activeConjunction.satellite_a || 'SAT-04'} to achieve miss clearance.`, type: 'warning' }
-          ];
-        });
+        if (simStep < 2) {
+          setSimStep(2);
+          setIsRunning(true);
+          setLogLines(l => {
+            if (l.some(x => x.message.includes('Maneuver burn initiated') || x.message.includes('CAM Executed'))) return l;
+            return [
+              ...l,
+              { timestamp: 'T+00.4s', message: `CAM Executed: Thrusters firing on ${activeConjunction.satellite_name || activeConjunction.satellite_a || 'SAT-04'} to achieve miss clearance.`, type: 'warning' }
+            ];
+          });
+        }
       } else if (isPostBurn) {
         // Stages 3-7: Trigger recovery sequencer
         if (simStep >= 3) return;
@@ -201,14 +223,15 @@ export const MissionHealingModule: React.FC<MissionHealingModuleProps> = ({
         setGemLatency('0.42s');
         setIslDelay('220ms');
         
-        const relayRoute = isCoordinatorFailed || coordinatorId === 'SAT-03' ? 'SAT-04 → SAT-01 → SAT-03' : 'SAT-04 → SAT-02';
+        const satName = activeConjunction.satellite_name || activeConjunction.satellite_a || 'SAT-04';
+        const relayRoute = isCoordinatorFailed || coordinatorId === 'SAT-03' ? `${satName} → SAT-01 → SAT-03` : `${satName} → SAT-02`;
         setLogLines(l => [
           ...l,
           { timestamp: 'T+00.9s', message: `GEM broadcast initiated via Inter-Satellite Link (ISL) path: [${relayRoute}]`, type: 'info' }
         ]);
 
         const payload = {
-          satellite_id: activeConjunction.satellite_a || 'SAT-04',
+          satellite_id: satName,
           threat_type: activeConjunction.threat_type || 'DEBRIS_CONJUNCTION',
           threat_severity: activeConjunction.probability || 0.87,
           cam_start_utc: new Date().toISOString(),
@@ -262,7 +285,7 @@ export const MissionHealingModule: React.FC<MissionHealingModuleProps> = ({
                 setLogLines(l => [
                   ...l,
                   { timestamp: 'T+34.0s', message: 'Mission Secured: SAT-05 imaging active. Spatial gap closed. 100% target cover.', type: 'success' },
-                  { timestamp: 'T+40.0s', message: `SAT-04 reintegration pipeline arming. Remaining fuel: ${sharedFuelRemaining.toFixed(1)} kg.`, type: 'info' }
+                  { timestamp: 'T+40.0s', message: `${satName} reintegration pipeline arming. Remaining fuel: ${sharedFuelRemaining.toFixed(1)} kg.`, type: 'info' }
                 ]);
                 setCoverageFill('92.6%');
               }, 1500);
@@ -273,8 +296,30 @@ export const MissionHealingModule: React.FC<MissionHealingModuleProps> = ({
 
         }, 1500);
       }
+    } else {
+      setIsRunning(false);
+      setSimStep(0);
+      setElapsed(0);
+      setGemText('{}');
+      setGemLatency('—');
+      setGapLatency('—');
+      setDecisionTime('—');
+      setCoverageFill('—');
+      setIslDelay('—');
+      setHexCells([]);
+      setCandidates(INITIAL_CANDIDATES.map(c => ({ ...c, status: 'STANDBY' })));
+      setLogLines([]);
     }
   }, [activeConjunction, sharedCycleState, sharedManeuverCompleted, sharedFuelRemaining, isCoordinatorFailed, coordinatorId]);
+
+  // Trigger ThreeJS resize when tab becomes visible to correct canvas bounds
+  useEffect(() => {
+    if (isVisible) {
+      setTimeout(() => {
+        window.dispatchEvent(new Event('resize'));
+      }, 50);
+    }
+  }, [isVisible]);
 
   // Use satellites prop to initialize candidate names if available
   useEffect(() => {
@@ -323,7 +368,8 @@ export const MissionHealingModule: React.FC<MissionHealingModuleProps> = ({
         else if (nextTime === 2) {
           // GEM Broadcast
           setSimStep(3);
-          const relayRoute = isCoordinatorFailed || coordinatorId === 'SAT-03' ? 'SAT-04 → SAT-01 → SAT-03' : 'SAT-04 → SAT-02';
+          const satName = activeConjunction?.satellite_name || activeConjunction?.satellite_a || 'SAT-04';
+          const relayRoute = isCoordinatorFailed || coordinatorId === 'SAT-03' ? `${satName} → SAT-01 → SAT-03` : `${satName} → SAT-02`;
           setLogLines(l => [
             ...l,
             { timestamp: 'T+00.9s', message: `GEM broadcast initiated via Inter-Satellite Link (ISL) path: [${relayRoute}]`, type: 'info' }
@@ -333,7 +379,7 @@ export const MissionHealingModule: React.FC<MissionHealingModuleProps> = ({
 
           // Build GEM JSON
           const payload = {
-            satellite_id: 'SAT-04',
+            satellite_id: satName,
             threat_type: 'DEBRIS_CONJUNCTION',
             threat_severity: 0.87,
             cam_start_utc: new Date().toISOString(),
@@ -385,10 +431,11 @@ export const MissionHealingModule: React.FC<MissionHealingModuleProps> = ({
           setSimStep(7);
           // Set all hex cells to covered status
           setHexCells(prev => prev.map(c => ({ ...c, status: 'covered' })));
+          const satName = activeConjunction?.satellite_name || activeConjunction?.satellite_a || 'SAT-04';
           setLogLines(l => [
             ...l,
             { timestamp: 'T+34.0s', message: 'Mission Secured: SAT-05 imaging active. Spatial gap closed. 100% target cover.', type: 'success' },
-            { timestamp: 'T+40.0s', message: 'SAT-04 reintegration pipeline arming. Orbit stability nominal.', type: 'info' }
+            { timestamp: 'T+40.0s', message: `${satName} reintegration pipeline arming. Orbit stability nominal.`, type: 'info' }
           ]);
           setCoverageFill('92.6%');
           setIsRunning(false);
@@ -596,7 +643,7 @@ export const MissionHealingModule: React.FC<MissionHealingModuleProps> = ({
 
         // Space mechanics: if SAT-04 fires CAM, alter its orbit radius
         let currentRad = ORBIT_RADIUS;
-        if (config.id === 'SAT-04' && simStep >= 2) {
+        if (config.id === 'SAT-04' && simStepRef.current >= 2) {
           currentRad = ORBIT_RADIUS + 0.15 * Math.min(1.0, (time % 5) / 5);
         }
 
@@ -610,15 +657,15 @@ export const MissionHealingModule: React.FC<MissionHealingModuleProps> = ({
 
         if (config.id === 'SAT-04') {
           // Threatened
-          if (simStep >= 1) {
+          if (simStepRef.current >= 1) {
             color = 0xff0055; // Red pulse
             size = 0.07 + 0.02 * Math.sin(time * 12);
           }
-        } else if (config.id === coordinatorId) {
+        } else if (config.id === coordinatorIdRef.current) {
           // Coordinator satellite
           color = 0x3b82f6; // Darker blue
           size = 0.06;
-        } else if (config.id === 'SAT-05' && simStep >= 5) {
+        } else if (config.id === 'SAT-05' && simStepRef.current >= 5) {
           // Selected replacement
           color = 0x00ff66; // cyber-green
           size = 0.06 + 0.01 * Math.sin(time * 6);
@@ -639,11 +686,11 @@ export const MissionHealingModule: React.FC<MissionHealingModuleProps> = ({
       // DYNAMIC CONNECTIONS: ISL AND RETASKING LINES
       // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
       const mesh04 = updatedMeshes['SAT-04'];
-      const meshCoord = updatedMeshes[coordinatorId];
+      const meshCoord = updatedMeshes[coordinatorIdRef.current];
       const mesh05 = updatedMeshes['SAT-05'];
 
       // Draw ISL path if GEM broadcast active (simStep >= 3)
-      if (simStep >= 3 && mesh04 && meshCoord && islLineRef.current) {
+      if (simStepRef.current >= 3 && mesh04 && meshCoord && islLineRef.current) {
         islLineRef.current.visible = true;
         const pts = [mesh04.position.clone(), meshCoord.position.clone()];
         islLineRef.current.geometry.setFromPoints(pts);
@@ -652,7 +699,7 @@ export const MissionHealingModule: React.FC<MissionHealingModuleProps> = ({
       }
 
       // Draw Retasking Beam if selection active (simStep >= 6)
-      if (simStep >= 6 && meshCoord && mesh05 && retaskingArcRef.current) {
+      if (simStepRef.current >= 6 && meshCoord && mesh05 && retaskingArcRef.current) {
         retaskingArcRef.current.visible = true;
         const pts = [meshCoord.position.clone(), mesh05.position.clone()];
         retaskingArcRef.current.geometry.setFromPoints(pts);
@@ -666,7 +713,7 @@ export const MissionHealingModule: React.FC<MissionHealingModuleProps> = ({
         const line = consensusLinesRef.current[id];
         const destMesh = updatedMeshes[id];
         if (line) {
-          if (simStep >= 5 && meshCoord && destMesh) {
+          if (simStepRef.current >= 5 && meshCoord && destMesh) {
             line.visible = true;
             const pts = [meshCoord.position.clone(), destMesh.position.clone()];
             line.geometry.setFromPoints(pts);
@@ -696,19 +743,19 @@ export const MissionHealingModule: React.FC<MissionHealingModuleProps> = ({
             tempV.project(camera);
 
             const inScreen = Math.abs(tempV.x) <= 1.05 && Math.abs(tempV.y) <= 1.05 && tempV.z <= 1.0;
-            const isVisible = inScreen && (dot > 0.15);
+            const isVisibleLabel = inScreen && (dot > 0.15);
 
             // Determine if label is active for this step
             let showLabel = false;
             if (config.id === 'SAT-04') {
-              showLabel = (simStep >= 1);
-            } else if (config.id === coordinatorId) {
-              showLabel = (simStep >= 3);
+              showLabel = (simStepRef.current >= 1);
+            } else if (config.id === coordinatorIdRef.current) {
+              showLabel = (simStepRef.current >= 3);
             } else if (config.id === 'SAT-01' || config.id === 'SAT-03' || config.id === 'SAT-05' || config.id === 'SAT-06') {
-              showLabel = (simStep >= 5);
+              showLabel = (simStepRef.current >= 5);
             }
 
-            if (isVisible && showLabel) {
+            if (isVisibleLabel && showLabel) {
               const x = (tempV.x * 0.5 + 0.5) * w;
               const y = (-(tempV.y * 0.5) + 0.5) * h;
               labelEl.style.left = `${x}px`;
@@ -727,7 +774,7 @@ export const MissionHealingModule: React.FC<MissionHealingModuleProps> = ({
         if (gapLabelEl) {
           const hexGroup = hexMeshesGroupRef.current;
           const gapMesh = hexGroup && hexGroup.children[0]; // first child is the footprint Ring
-          if (gapMesh && simStep >= 4) {
+          if (gapMesh && simStepRef.current >= 4) {
             const tempV = new THREE.Vector3();
             gapMesh.getWorldPosition(tempV);
 
@@ -736,9 +783,9 @@ export const MissionHealingModule: React.FC<MissionHealingModuleProps> = ({
             tempV.project(camera);
 
             const inScreen = Math.abs(tempV.x) <= 1.05 && Math.abs(tempV.y) <= 1.05 && tempV.z <= 1.0;
-            const isVisible = inScreen && (dot > 0.15);
+            const isVisibleGap = inScreen && (dot > 0.15);
 
-            if (isVisible) {
+            if (isVisibleGap) {
               const x = (tempV.x * 0.5 + 0.5) * w;
               const y = (-(tempV.y * 0.5) + 0.5) * h;
               gapLabelEl.style.left = `${x}px`;
@@ -776,8 +823,11 @@ export const MissionHealingModule: React.FC<MissionHealingModuleProps> = ({
       cancelAnimationFrame(animId);
       window.removeEventListener('resize', handleResize);
       renderer.dispose();
+      if (canvasContainerRef.current) {
+        canvasContainerRef.current.innerHTML = '';
+      }
     };
-  }, [coordinatorId, simStep]);
+  }, []);
 
   // Render hex cells inside the 3D scene (South America footprint region)
   useEffect(() => {
@@ -1210,7 +1260,7 @@ export const MissionHealingModule: React.FC<MissionHealingModuleProps> = ({
               className="absolute transform -translate-x-1/2 -translate-y-full mb-3 bg-slate-950/95 border border-cyber-red/60 rounded px-2.5 py-2 text-[8px] text-slate-300 w-44 font-mono shadow-[0_0_15px_rgba(255,0,85,0.25)] transition-opacity duration-150 pointer-events-auto select-none opacity-0 hidden"
             >
               <div className="flex justify-between items-center border-b border-cyber-red/30 pb-1 mb-1">
-                <span className="text-cyber-red font-black">SAT-04 (CORTEX-4)</span>
+                <span className="text-cyber-red font-black">{activeConjunction?.satellite_name || 'SAT-04'} (CORTEX-4)</span>
                 <span className="bg-cyber-red/20 text-cyber-red px-1 rounded text-[7px] font-bold animate-pulse">THREAT CAM</span>
               </div>
               <div className="space-y-0.5 text-gray-400">
@@ -1406,7 +1456,7 @@ export const MissionHealingModule: React.FC<MissionHealingModuleProps> = ({
               <div className="grid grid-cols-2 gap-2 text-[8.5px]">
                 <div className="bg-slate-950/60 p-1 px-1.5 rounded border border-slate-900/50">
                   <span className="text-gray-500 block text-[7px] uppercase leading-none">Impacted Sat</span>
-                  <strong className="text-slate-200">SAT-04 ({sharedSelectedOptionId || 'OP-B'} burn)</strong>
+                  <strong className="text-slate-200">{activeConjunction?.satellite_name || 'SAT-04'} ({sharedSelectedOptionId || 'OP-B'} burn)</strong>
                 </div>
                 <div className="bg-slate-950/60 p-1 px-1.5 rounded border border-slate-900/50">
                   <span className="text-gray-500 block text-[7px] uppercase leading-none">Replacement Node</span>

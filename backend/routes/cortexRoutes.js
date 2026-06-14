@@ -118,6 +118,203 @@ router.get('/conjunction/active', async (req, res) => {
   }
 });
 
+// POST /api/cortex/conjunction/create-custom
+router.post('/conjunction/create-custom', async (req, res) => {
+  try {
+    const {
+      satellite_id,
+      satellite_name,
+      threat_object_name,
+      threat_object_type,
+      est_mass,
+      distance_km,
+      probability,
+      relative_velocity,
+      risk_level
+    } = req.body;
+
+    // Clean up existing conjunctions and options to prevent overflow
+    await ConjunctionEvent.deleteMany({});
+    await CortexEvent.deleteMany({});
+    await ManeuverOption.deleteMany({});
+    await OperatorDecision.deleteMany({});
+    await ReplanningResult.deleteMany({});
+
+    // Reset target satellite risk status and keep its fuel budget
+    await Satellite.findOneAndUpdate({ satelliteId: satellite_id }, { risk_status: 'critical' });
+
+    const closestApproach = new Date(Date.now() + 37 * 60000).toISOString();
+    const classificationScore = calculateThreatScore(probability || 0.000222, distance_km * 1000, relative_velocity || 13.8, 0.91, 37);
+
+    const activeConj = await ConjunctionEvent.create({
+      satellite_id,
+      satellite_name,
+      threat_object_id: 'debris-custom',
+      threat_object_name: threat_object_name || 'Space Debris',
+      threat_object_type: threat_object_type || 'Space Debris',
+      data_source: 'CelesTrak',
+      tracking_sources: ['Space-Track', 'CelesTrak', 'CDM Feed', 'Internal Simulator'],
+      cdm_id: `CDM-2026-08492`,
+      tle_age_hours: 2.4,
+      data_confidence: 91,
+      last_updated_minutes_ago: 14,
+      confidence_status: 'GREEN',
+      time_to_closest_approach_minutes: 37,
+      closest_approach_time: closestApproach,
+      miss_distance_meters: distance_km * 1000,
+      collision_probability_ratio: `1 in ${Math.round(1 / (probability || 0.000222)).toLocaleString()}`,
+      collision_probability_decimal: probability || 0.000222,
+      relative_velocity_kms: relative_velocity || 13.8,
+      object_uncertainty: 'Low',
+      normalized_collision_probability: 1.0,
+      normalized_miss_distance_inverse: 0.88,
+      normalized_relative_velocity: 0.92,
+      normalized_tca_urgency: 0.79,
+      classification_score: classificationScore,
+      threat_level: risk_level || 'HIGH',
+      status: 'active',
+      loop_cycle: currentLoopCycle
+    });
+
+    // Create CortexEvent to sync alarms list
+    await CortexEvent.create({
+      _id: activeConj._id,
+      threatLevel: risk_level?.toLowerCase() === 'critical' ? 'critical' : 'medium',
+      collisionProbability: probability || 0.000222,
+      maneuverDecision: 'Engage Committee Recommendation',
+      deltaV: 0.08,
+      fuelConsumption: 4.0,
+      affectedTasks: ["Flood Monitoring Scan"],
+      status: 'active',
+      satellite_a: satellite_id,
+      satellite_b: 'debris-custom',
+      satellite_id: satellite_id,
+      satellite_name: satellite_name,
+      threat_object_id: 'debris-custom',
+      threat_object_name: threat_object_name || 'Space Debris',
+      closest_approach_time: closestApproach,
+      timeOffsetSeconds: 37 * 60,
+      distance_km: distance_km,
+      probability: probability || 0.000222,
+      urgency: risk_level?.toLowerCase() === 'critical' ? 'critical' : 'medium'
+    });
+
+    // Create Maneuver Options
+    const sat = await Satellite.findOne({ satelliteId: satellite_id });
+    const fuelRemaining = sat ? sat.fuel_budget : 48;
+
+    const options = [
+      {
+        conjunction_id: activeConj._id,
+        option_code: 'OP-A',
+        name: 'Along-Track Burn',
+        maneuver_type: 'Prograde/Retrograde',
+        purpose: 'Fuel Optimized Avoidance',
+        good_for: 'Minimal fuel burn, longer horizon',
+        delta_v_ms: 0.05,
+        fuel_cost_kg: 1.0,
+        fuel_label: 'Very Low',
+        safety_score: 91,
+        new_miss_distance_km: 2.8,
+        mission_delay_minutes: 25,
+        tasks_lost: 2,
+        tasks_affected: 2,
+        battery_impact_percent: 12,
+        ground_station_dependency: 'Bengaluru / Hyderabad',
+        risk_after_maneuver: 'LOW',
+        deorbit_reserve_status: (fuelRemaining - 1.0 < 18.0) ? 'BLOCKED' : 'SAFE',
+        fuel_after_maneuver_kg: Math.max(0, fuelRemaining - 1.0),
+        required_deorbit_reserve_kg: 18.0,
+        reserve_margin_kg: fuelRemaining - 1.0 - 18.0,
+        blocked: (fuelRemaining - 1.0 < 18.0),
+        blocked_reason: (fuelRemaining - 1.0 < 18.0) ? 'Deorbit Reserve Constraint Failed' : '',
+        regulatory_status: (fuelRemaining - 1.0 < 18.0) ? 'NON-COMPLIANT' : 'COMPLIANT',
+        recommended: false
+      },
+      {
+        conjunction_id: activeConj._id,
+        option_code: 'OP-B',
+        name: 'Radial Burn',
+        maneuver_type: 'Radial In/Out',
+        purpose: 'Judge Recommended / Fast Response',
+        good_for: 'Preserving key scheduling tasks',
+        delta_v_ms: 0.08,
+        fuel_cost_kg: 4.0,
+        fuel_label: 'Low',
+        safety_score: 94,
+        new_miss_distance_km: 3.4,
+        mission_delay_minutes: 18,
+        tasks_lost: 1,
+        tasks_affected: 1,
+        battery_impact_percent: 18,
+        ground_station_dependency: 'Hyderabad',
+        risk_after_maneuver: 'LOW',
+        deorbit_reserve_status: (fuelRemaining - 4.0 < 18.0) ? 'BLOCKED' : 'SAFE',
+        fuel_after_maneuver_kg: Math.max(0, fuelRemaining - 4.0),
+        required_deorbit_reserve_kg: 18.0,
+        reserve_margin_kg: fuelRemaining - 4.0 - 18.0,
+        blocked: (fuelRemaining - 4.0 < 18.0),
+        blocked_reason: (fuelRemaining - 4.0 < 18.0) ? 'Deorbit Reserve Constraint Failed' : '',
+        regulatory_status: (fuelRemaining - 4.0 < 18.0) ? 'NON-COMPLIANT' : 'COMPLIANT',
+        recommended: true
+      },
+      {
+        conjunction_id: activeConj._id,
+        option_code: 'OP-C',
+        name: 'Cross-Track Burn',
+        maneuver_type: 'Normal/Antinormal',
+        purpose: 'Safety First Avoidance',
+        good_for: 'Maximum miss distance',
+        delta_v_ms: 0.15,
+        fuel_cost_kg: 8.0,
+        fuel_label: 'Medium',
+        safety_score: 99,
+        new_miss_distance_km: 7.2,
+        mission_delay_minutes: 40,
+        tasks_lost: 4,
+        tasks_affected: 4,
+        battery_impact_percent: 28,
+        ground_station_dependency: 'Bengaluru',
+        risk_after_maneuver: 'VERY LOW',
+        deorbit_reserve_status: (fuelRemaining - 8.0 < 18.0) ? 'BLOCKED' : 'SAFE',
+        fuel_after_maneuver_kg: Math.max(0, fuelRemaining - 8.0),
+        required_deorbit_reserve_kg: 18.0,
+        reserve_margin_kg: fuelRemaining - 8.0 - 18.0,
+        blocked: (fuelRemaining - 8.0 < 18.0),
+        blocked_reason: (fuelRemaining - 8.0 < 18.0) ? 'Deorbit Reserve Constraint Failed' : '',
+        regulatory_status: (fuelRemaining - 8.0 < 18.0) ? 'NON-COMPLIANT' : 'COMPLIANT',
+        recommended: false
+      }
+    ];
+
+    for (const opt of options) {
+      await ManeuverOption.create(opt);
+    }
+
+    activeConjunctionId = activeConj._id;
+
+    // Emit socket event
+    const io = req.app.get('socketio');
+    if (io) {
+      io.emit("conjunction_alert", {
+        id: activeConj._id,
+        satellite_a: satellite_id,
+        satellite_b: 'debris-custom',
+        closest_approach_time: closestApproach,
+        timeOffsetSeconds: 37 * 60,
+        distance_km: distance_km,
+        probability: probability || 0.000222,
+        urgency: risk_level?.toLowerCase() === 'critical' ? 'critical' : 'medium',
+        status: 'active'
+      });
+    }
+
+    res.json(activeConj);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
 // POST /api/cortex/conjunction/simulate
 router.post('/conjunction/simulate', async (req, res) => {
   try {

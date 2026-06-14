@@ -1,2 +1,6 @@
 node_modules
 scratch/
+__pycache__/
+*.pyc
+.env
+test_chrome/user_data/

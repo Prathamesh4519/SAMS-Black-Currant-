@@ -47,6 +47,7 @@ interface CortexThreatResponseCenterProps {
   setSharedActiveDetailStage?: React.Dispatch<React.SetStateAction<number>>;
   sharedActiveConj?: any;
   setSharedActiveConj?: React.Dispatch<React.SetStateAction<any>>;
+  isVisible?: boolean;
 }
 
 export const CortexThreatResponseCenter: React.FC<CortexThreatResponseCenterProps> = (props) => {
@@ -350,6 +351,20 @@ export const CortexThreatResponseCenter: React.FC<CortexThreatResponseCenterProp
       }
     }
   }, [isThreatActive, localActiveConj]);
+
+  // Synchronize themeColor with cycleState
+  useEffect(() => {
+    if (!isThreatActive) {
+      setThemeColor('green');
+    } else {
+      if (cycleState === 'DETECTION') setThemeColor('red');
+      else if (cycleState === 'ANALYSIS') setThemeColor('amber');
+      else if (cycleState === 'DEBATE') setThemeColor('blue');
+      else if (cycleState === 'SANDBOX') setThemeColor('blue');
+      else if (cycleState === 'EXECUTION') setThemeColor('amber');
+      else if (cycleState === 'RESOLUTION' || cycleState === 'READINESS') setThemeColor('green');
+    }
+  }, [isThreatActive, cycleState]);
 
   // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
   // 3. THREEJS DIGITAL TWIN VIEWPORT SETUP
@@ -1007,6 +1022,31 @@ export const CortexThreatResponseCenter: React.FC<CortexThreatResponseCenterProp
       }
     }, 800);
   };
+
+  // Trigger ThreeJS resize when tab becomes visible to correct canvas bounds
+  useEffect(() => {
+    if (props.isVisible) {
+      setTimeout(() => {
+        window.dispatchEvent(new Event('resize'));
+      }, 50);
+    }
+  }, [props.isVisible]);
+
+  // Auto-initiate burn checklist sequence in the background when Cortex is executing
+  useEffect(() => {
+    if (cycleState === 'EXECUTION' && checklistStep === -1 && !isBurning && !maneuverCompleted) {
+      handleInitiateBurn();
+    }
+  }, [cycleState, checklistStep, isBurning, maneuverCompleted]);
+
+  // Reset checklist, burning, and progress states when threat is cleared
+  useEffect(() => {
+    if (!isThreatActive) {
+      setChecklistStep(-1);
+      setIsBurning(false);
+      setBurnProgress(0);
+    }
+  }, [isThreatActive]);
 
   const handleEnterReplanning = () => {
     setCycleState('REPLANNING');

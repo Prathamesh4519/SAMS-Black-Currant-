@@ -1,0 +1,14 @@
+{
+  "max_density": 15081.08794766184,
+  "weights": {
+    "collision_probability": 0.55,
+    "normalized_debris_density": 0.25,
+    "risk_factor": 0.20
+  },
+  "risk_map": {
+    "LOW": 0.1,
+    "MEDIUM": 0.4,
+    "HIGH": 0.7,
+    "CRITICAL": 1.0
+  }
+}

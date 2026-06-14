@@ -29,6 +29,7 @@ import cortexRouter from './routes/cortexRoutes.js';
 import missionRouter from './routes/missionRoutes.js';
 import missionsRouter from './routes/missionsRouter.js';
 import planningRouter from './routes/planningRoutes.js';
+import debrisRouter from './routes/debrisRoutes.js';
 import { propagateAllSatellites } from './services/celesTrakService.js';
 
 dotenv.config();
@@ -904,6 +905,7 @@ app.use('/api/cortex', cortexRouter);
 app.use('/api/mission', missionRouter);
 app.use('/api/missions', missionsRouter);
 app.use('/api/planning', planningRouter);
+app.use('/api/debris', debrisRouter);
 
 app.get('/api/orbits', async (req, res) => {
   try {

@@ -15,6 +15,7 @@ import { GlobalIntelModule } from './components/GlobalIntelModule.tsx';
 import { AnimatePresence, motion } from 'framer-motion';
 import { CortexThreatResponseCenter } from './components/CortexThreatResponseCenter.tsx';
 import { MissionHealingModule } from './components/MissionHealingModule.tsx';
+import { SpaceDebrisIntelModule } from './components/SpaceDebrisIntelModule.tsx';
 
 // Connect Socket.io
 const socket = io('http://localhost:5000');
@@ -65,7 +66,7 @@ interface Debate {
 }
 
 function App() {
-  const [activePage, setActivePage] = useState<'home' | 'planning' | 'scheduling' | 'cortex' | 'livefeed' | 'dashboard' | 'login' | 'signup' | 'globalintel' | 'threatcenter' | 'healing'>('home');
+  const [activePage, setActivePage] = useState<'home' | 'planning' | 'scheduling' | 'cortex' | 'livefeed' | 'dashboard' | 'login' | 'signup' | 'globalintel' | 'threatcenter' | 'healing' | 'debris'>('home');
   const [satellites, setSatellites] = useState<Satellite[]>([]);
   const [orbits, setOrbits] = useState<Record<string, [number, number, number][]>>({});
   const [conjunctions, setConjunctions] = useState<Conjunction[]>([]);
@@ -80,6 +81,7 @@ function App() {
   const [isSimulating, setIsSimulating] = useState(false);
   const [isConnected, setIsConnected] = useState(false);
   const [demoStep, setDemoStep] = useState(1);
+  const [autoStartSimulation, setAutoStartSimulation] = useState(false);
 
   // Authentication states
   const [token, setToken] = useState<string | null>(null);
@@ -343,7 +345,7 @@ function App() {
   useEffect(() => {
     const handlePopState = () => {
       const path = window.location.pathname;
-      let page: 'home' | 'planning' | 'scheduling' | 'cortex' | 'livefeed' | 'dashboard' | 'login' | 'signup' | 'globalintel' | 'threatcenter' | 'healing' = 'home';
+      let page: 'home' | 'planning' | 'scheduling' | 'cortex' | 'livefeed' | 'dashboard' | 'login' | 'signup' | 'globalintel' | 'threatcenter' | 'healing' | 'debris' = 'home';
       if (path === '/cortex') page = 'cortex';
       else if (path === '/planning') page = 'planning';
       else if (path === '/scheduling') page = 'scheduling';
@@ -356,6 +358,7 @@ function App() {
       else if (path === '/dashboard') page = 'dashboard';
       else if (path === '/login') page = 'login';
       else if (path === '/signup') page = 'signup';
+      else if (path === '/debris') page = 'debris';
 
       const storedToken = localStorage.getItem('cortex_token');
       if (!storedToken && page !== 'home' && page !== 'login' && page !== 'signup') {
@@ -534,7 +537,7 @@ function App() {
   };
 
   // Navigations route guards
-  const handlePageNavigate = (page: 'home' | 'planning' | 'scheduling' | 'cortex' | 'livefeed' | 'dashboard' | 'login' | 'signup' | 'globalintel' | 'threatcenter' | 'healing') => {
+  const handlePageNavigate = (page: 'home' | 'planning' | 'scheduling' | 'cortex' | 'livefeed' | 'dashboard' | 'login' | 'signup' | 'globalintel' | 'threatcenter' | 'healing' | 'debris') => {
     let path = '/';
     if (page === 'cortex') path = '/cortex';
     else if (page === 'planning') path = '/planning';
@@ -548,6 +551,7 @@ function App() {
     else if (page === 'dashboard') path = '/dashboard';
     else if (page === 'login') path = '/login';
     else if (page === 'signup') path = '/signup';
+    else if (page === 'debris') path = '/debris';
     
     window.history.pushState(null, '', path);
 
@@ -679,16 +683,22 @@ function App() {
                   setSharedExpandedPanels={setSharedExpandedPanels}
                   sharedActiveDetailStage={sharedActiveDetailStage}
                   setSharedActiveDetailStage={setSharedActiveDetailStage}
+                  autoStartSimulation={autoStartSimulation}
+                  onSimulationStarted={() => setAutoStartSimulation(false)}
                 />
               )}
 
-              {activePage === 'threatcenter' && (
+              {/* CortexThreatResponseCenter */}
+              <div
+                className="flex-1 flex flex-col"
+                style={{ display: activePage === 'threatcenter' ? 'flex' : 'none' }}
+              >
                 <CortexThreatResponseCenter
                   onClose={() => handlePageNavigate('cortex')}
                   satelliteData={satellites.find((s: any) => s.satelliteId === (sharedActiveConj?.satellite_id || 'sat-5')) || satellites[0]}
                   conjunctionData={activeConj}
                   onUpdateScheduleInParent={(updatedTasks) => setTasks(updatedTasks)}
-                   onUpdateFuelInParent={(updatedFuel: number, satId?: string) => {
+                  onUpdateFuelInParent={(updatedFuel: number, satId?: string) => {
                     const targetId = satId || sharedActiveConj?.satellite_id || 'sat-5';
                     setSatellites(prev => prev.map(s => {
                       if (s.id === targetId) {
@@ -712,12 +722,17 @@ function App() {
                   setSharedActiveDetailStage={setSharedActiveDetailStage}
                   sharedActiveConj={sharedActiveConj}
                   setSharedActiveConj={setSharedActiveConj}
+                  isVisible={activePage === 'threatcenter'}
                 />
-              )}
+              </div>
 
-              {activePage === 'healing' && (
+              {/* MissionHealingModule */}
+              <div
+                className="flex-1 flex flex-col"
+                style={{ display: activePage === 'healing' ? 'flex' : 'none' }}
+              >
                 <MissionHealingModule
-                  activeConjunction={activeConj}
+                  activeConjunction={sharedActiveConj}
                   satellites={satellites}
                   sharedCycleState={sharedCycleState}
                   sharedCortexStatus={sharedCortexStatus}
@@ -725,8 +740,9 @@ function App() {
                   sharedFuelRemaining={sharedFuelRemaining}
                   sharedSelectedOptionId={sharedSelectedOptionId}
                   onNavigate={handlePageNavigate}
+                  isVisible={activePage === 'healing'}
                 />
-              )}
+              </div>
 
               {activePage === 'livefeed' && (
                 <LiveFeedModule token={token} />
@@ -738,6 +754,31 @@ function App() {
 
               {activePage === 'dashboard' && (
                 <DashboardModule />
+              )}
+
+              {activePage === 'debris' && (
+                <SpaceDebrisIntelModule
+                  satellites={satellites}
+                  onThreatDetected={(threatData) => {
+                    // Update shared conjunction data
+                    setSharedActiveConj(threatData.conjunction);
+                    setSharedIsThreatActive(true);
+                    setSharedCortexStatus('STANDBY'); // Keep standby to show the pending threat vector card at the top
+
+                    // Reset Cortex stages to locked
+                    const lockedStates: Record<number, 'locked' | 'active' | 'completed' | 'blocked'> = {};
+                    for (let i = 1; i <= 15; i++) {
+                      lockedStates[i] = 'locked';
+                    }
+                    setSharedStageStates(lockedStates);
+
+                    // Auto-start simulation in CortexModule
+                    setAutoStartSimulation(true);
+
+                    // Navigate to cortex page
+                    handlePageNavigate('cortex');
+                  }}
+                />
               )}
             </div>
           </motion.div>

@@ -1,9 +1,9 @@
 import React from 'react';
-import { ShieldAlert, Activity, RotateCcw, Home, Satellite, Cpu, Camera, BarChart2, LogOut, Globe } from 'lucide-react';
+import { ShieldAlert, Activity, RotateCcw, Home, Satellite, Cpu, Camera, BarChart2, LogOut, Globe, Zap } from 'lucide-react';
 
 interface NavbarProps {
-  activePage: 'planning' | 'scheduling' | 'cortex' | 'livefeed' | 'dashboard' | 'globalintel' | 'healing';
-  onNavigate: (page: 'home' | 'planning' | 'scheduling' | 'cortex' | 'livefeed' | 'dashboard' | 'login' | 'signup' | 'globalintel' | 'healing') => void;
+  activePage: 'planning' | 'scheduling' | 'cortex' | 'livefeed' | 'dashboard' | 'globalintel' | 'healing' | 'debris';
+  onNavigate: (page: 'home' | 'planning' | 'scheduling' | 'cortex' | 'livefeed' | 'dashboard' | 'login' | 'signup' | 'globalintel' | 'healing' | 'debris') => void;
   isConnected: boolean;
   onReset: () => void;
   user: any | null;
@@ -90,6 +90,17 @@ export const Navbar: React.FC<NavbarProps> = ({ activePage, onNavigate, isConnec
         >
           <Globe className="w-3 h-3" />
           <span className="hidden md:inline">Global Intel</span>
+        </button>
+        <button
+          onClick={() => onNavigate('debris')}
+          className={`flex items-center gap-1 px-2.5 py-1.5 rounded text-[9px] uppercase font-mono tracking-wider transition-all duration-300 ${
+            activePage === 'debris'
+              ? 'bg-cyber-blue text-slate-950 font-bold shadow-glow-blue'
+              : 'text-gray-400 hover:text-slate-200 hover:bg-slate-800/50'
+          }`}
+        >
+          <Zap className="w-3 h-3" />
+          <span className="hidden md:inline">Debris Intel</span>
         </button>
         <button
           onClick={() => onNavigate('dashboard')}
