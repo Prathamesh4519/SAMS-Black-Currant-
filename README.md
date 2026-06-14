@@ -1,4 +1,4 @@
-# S.A.M.S. - Satellite Conjunction & Operations Scheduler AI
+# S.A.M.S. - Satellite Autonomous Mission Scheduler AI
 
 A full-stack hackathon MVP website simulating real-time Low Earth Orbit (LEO) satellite telemetry, detecting close-approach hazards, running multi-agent AI debates, executing Collision Avoidance Maneuvers (CAM), and automatically re-ranking operational task schedules using a greedy constraint solver.
 
